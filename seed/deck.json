@@ -1,0 +1,1467 @@
+[
+ {
+  "hr": "obitelj",
+  "en": "family",
+  "topic": "family"
+ },
+ {
+  "hr": "majka",
+  "en": "mother",
+  "topic": "family"
+ },
+ {
+  "hr": "otac",
+  "en": "father",
+  "topic": "family"
+ },
+ {
+  "hr": "brat",
+  "en": "brother",
+  "topic": "family"
+ },
+ {
+  "hr": "sestra",
+  "en": "sister",
+  "topic": "family"
+ },
+ {
+  "hr": "sin",
+  "en": "son",
+  "topic": "family"
+ },
+ {
+  "hr": "kći",
+  "en": "daughter",
+  "topic": "family"
+ },
+ {
+  "hr": "dijete",
+  "en": "child",
+  "topic": "family"
+ },
+ {
+  "hr": "baka",
+  "en": "grandmother",
+  "topic": "family"
+ },
+ {
+  "hr": "djed",
+  "en": "grandfather",
+  "topic": "family"
+ },
+ {
+  "hr": "unuk",
+  "en": "grandson",
+  "topic": "family"
+ },
+ {
+  "hr": "unuka",
+  "en": "granddaughter",
+  "topic": "family"
+ },
+ {
+  "hr": "muž",
+  "en": "husband",
+  "topic": "family"
+ },
+ {
+  "hr": "žena",
+  "en": "wife",
+  "topic": "family"
+ },
+ {
+  "hr": "svekar",
+  "en": "father-in-law (husband's father)",
+  "topic": "family"
+ },
+ {
+  "hr": "svekrva",
+  "en": "mother-in-law (husband's mother)",
+  "topic": "family"
+ },
+ {
+  "hr": "punac",
+  "en": "father-in-law (wife's father)",
+  "topic": "family"
+ },
+ {
+  "hr": "punica",
+  "en": "mother-in-law (wife's mother)",
+  "topic": "family"
+ },
+ {
+  "hr": "zet",
+  "en": "son-in-law",
+  "topic": "family"
+ },
+ {
+  "hr": "snaha",
+  "en": "daughter-in-law",
+  "topic": "family"
+ },
+ {
+  "hr": "šogor",
+  "en": "brother-in-law",
+  "topic": "family"
+ },
+ {
+  "hr": "šogorica",
+  "en": "sister-in-law",
+  "topic": "family"
+ },
+ {
+  "hr": "stric",
+  "en": "uncle (father's brother)",
+  "topic": "family"
+ },
+ {
+  "hr": "ujak",
+  "en": "uncle (mother's brother)",
+  "topic": "family"
+ },
+ {
+  "hr": "teta",
+  "en": "aunt",
+  "topic": "family"
+ },
+ {
+  "hr": "Drago mi je što smo se upoznali.",
+  "en": "It's nice to meet you.",
+  "topic": "family"
+ },
+ {
+  "hr": "Kako ste?",
+  "en": "How are you? (formal or plural)",
+  "topic": "family"
+ },
+ {
+  "hr": "Kako su vaši?",
+  "en": "How is your family?",
+  "topic": "family"
+ },
+ {
+  "hr": "Tko je to?",
+  "en": "Who is that?",
+  "topic": "family"
+ },
+ {
+  "hr": "Ovo je moja sestra.",
+  "en": "This is my sister.",
+  "topic": "family"
+ },
+ {
+  "hr": "Kako se zove vaš sin?",
+  "en": "What's your son's name?",
+  "topic": "family"
+ },
+ {
+  "hr": "Imate li djece?",
+  "en": "Do you have children?",
+  "topic": "family"
+ },
+ {
+  "hr": "Imaš li braće ili sestara?",
+  "en": "Do you have any brothers or sisters?",
+  "topic": "family"
+ },
+ {
+  "hr": "Imam starijeg brata.",
+  "en": "I have an older brother.",
+  "topic": "family"
+ },
+ {
+  "hr": "Imam mlađu sestru.",
+  "en": "I have a younger sister.",
+  "topic": "family"
+ },
+ {
+  "hr": "Koliko imaš godina?",
+  "en": "How old are you? (informal)",
+  "topic": "family"
+ },
+ {
+  "hr": "Imam trideset godina.",
+  "en": "I'm thirty years old.",
+  "topic": "family"
+ },
+ {
+  "hr": "Koliko godina ima vaša kći?",
+  "en": "How old is your daughter?",
+  "topic": "family"
+ },
+ {
+  "hr": "Kad ti je rođendan?",
+  "en": "When is your birthday?",
+  "topic": "family"
+ },
+ {
+  "hr": "Koliko ste dugo zajedno?",
+  "en": "How long have you been together?",
+  "topic": "family"
+ },
+ {
+  "hr": "Zajedno smo dvije godine.",
+  "en": "We've been together for two years.",
+  "topic": "family"
+ },
+ {
+  "hr": "Kako ste se upoznali?",
+  "en": "How did you two meet?",
+  "topic": "family"
+ },
+ {
+  "hr": "U braku smo pet godina.",
+  "en": "We've been married for five years.",
+  "topic": "family"
+ },
+ {
+  "hr": "Dobro se slažemo.",
+  "en": "We get along well.",
+  "topic": "family"
+ },
+ {
+  "hr": "Na koga sliči?",
+  "en": "Who does he or she look like?",
+  "topic": "family"
+ },
+ {
+  "hr": "Sliči na mamu.",
+  "en": "He or she looks like Mum.",
+  "topic": "family"
+ },
+ {
+  "hr": "Ima plave oči.",
+  "en": "He or she has blue eyes.",
+  "topic": "family"
+ },
+ {
+  "hr": "Ima dugu smeđu kosu.",
+  "en": "He or she has long brown hair.",
+  "topic": "family"
+ },
+ {
+  "hr": "Baš je simpatična.",
+  "en": "She's really lovely.",
+  "topic": "family"
+ },
+ {
+  "hr": "Jako je duhovit.",
+  "en": "He's very funny.",
+  "topic": "family"
+ },
+ {
+  "hr": "Dobar tek!",
+  "en": "Enjoy your meal!",
+  "topic": "food"
+ },
+ {
+  "hr": "Živjeli!",
+  "en": "Cheers!",
+  "topic": "food"
+ },
+ {
+  "hr": "Što je za ručak?",
+  "en": "What's for lunch?",
+  "topic": "food"
+ },
+ {
+  "hr": "Kad ćemo jesti?",
+  "en": "When are we going to eat?",
+  "topic": "food"
+ },
+ {
+  "hr": "Mogu li pomoći?",
+  "en": "Can I help?",
+  "topic": "food"
+ },
+ {
+  "hr": "Da postavim stol?",
+  "en": "Shall I set the table?",
+  "topic": "food"
+ },
+ {
+  "hr": "Da operem suđe?",
+  "en": "Shall I wash the dishes?",
+  "topic": "food"
+ },
+ {
+  "hr": "Kako se ovo zove?",
+  "en": "What is this called?",
+  "topic": "food"
+ },
+ {
+  "hr": "Kako se ovo priprema?",
+  "en": "How do you make this?",
+  "topic": "food"
+ },
+ {
+  "hr": "Što ide u ovo?",
+  "en": "What goes into this?",
+  "topic": "food"
+ },
+ {
+  "hr": "Baš lijepo miriše!",
+  "en": "It smells really good!",
+  "topic": "food"
+ },
+ {
+  "hr": "Jako je ukusno!",
+  "en": "It's delicious!",
+  "topic": "food"
+ },
+ {
+  "hr": "Sve je odlično!",
+  "en": "Everything is excellent!",
+  "topic": "food"
+ },
+ {
+  "hr": "Odlično kuhate!",
+  "en": "You're a great cook!",
+  "topic": "food"
+ },
+ {
+  "hr": "Mogu li dobiti recept?",
+  "en": "Can I have the recipe?",
+  "topic": "food"
+ },
+ {
+  "hr": "Hvala na ručku!",
+  "en": "Thank you for lunch!",
+  "topic": "food"
+ },
+ {
+  "hr": "Mogu li dobiti još malo?",
+  "en": "Can I have a little more?",
+  "topic": "food"
+ },
+ {
+  "hr": "Samo malo, molim.",
+  "en": "Just a little, please.",
+  "topic": "food"
+ },
+ {
+  "hr": "Možete li mi dodati sol?",
+  "en": "Could you pass me the salt?",
+  "topic": "food"
+ },
+ {
+  "hr": "Hoćete li još?",
+  "en": "Would you like some more?",
+  "topic": "food"
+ },
+ {
+  "hr": "Ne, hvala. Dosta mi je.",
+  "en": "No, thank you. I've had enough.",
+  "topic": "food"
+ },
+ {
+  "hr": "Što ćete popiti?",
+  "en": "What would you like to drink?",
+  "topic": "food"
+ },
+ {
+  "hr": "Može čaša vode?",
+  "en": "Can I have a glass of water?",
+  "topic": "food"
+ },
+ {
+  "hr": "Kavu s mlijekom, molim.",
+  "en": "Coffee with milk, please.",
+  "topic": "food"
+ },
+ {
+  "hr": "Bez šećera, molim.",
+  "en": "Without sugar, please.",
+  "topic": "food"
+ },
+ {
+  "hr": "doručak",
+  "en": "breakfast",
+  "topic": "food"
+ },
+ {
+  "hr": "ručak",
+  "en": "lunch",
+  "topic": "food"
+ },
+ {
+  "hr": "večera",
+  "en": "dinner",
+  "topic": "food"
+ },
+ {
+  "hr": "kruh",
+  "en": "bread",
+  "topic": "food"
+ },
+ {
+  "hr": "juha",
+  "en": "soup",
+  "topic": "food"
+ },
+ {
+  "hr": "meso",
+  "en": "meat",
+  "topic": "food"
+ },
+ {
+  "hr": "riba",
+  "en": "fish",
+  "topic": "food"
+ },
+ {
+  "hr": "krumpir",
+  "en": "potato",
+  "topic": "food"
+ },
+ {
+  "hr": "povrće",
+  "en": "vegetables",
+  "topic": "food"
+ },
+ {
+  "hr": "salata",
+  "en": "salad",
+  "topic": "food"
+ },
+ {
+  "hr": "sir",
+  "en": "cheese",
+  "topic": "food"
+ },
+ {
+  "hr": "kolač",
+  "en": "cake, pastry",
+  "topic": "food"
+ },
+ {
+  "hr": "sol",
+  "en": "salt",
+  "topic": "food"
+ },
+ {
+  "hr": "voda",
+  "en": "water",
+  "topic": "food"
+ },
+ {
+  "hr": "sok",
+  "en": "juice",
+  "topic": "food"
+ },
+ {
+  "hr": "kava",
+  "en": "coffee",
+  "topic": "food"
+ },
+ {
+  "hr": "čaj",
+  "en": "tea",
+  "topic": "food"
+ },
+ {
+  "hr": "mlijeko",
+  "en": "milk",
+  "topic": "food"
+ },
+ {
+  "hr": "vino",
+  "en": "wine",
+  "topic": "food"
+ },
+ {
+  "hr": "kuhati",
+  "en": "to cook, to boil",
+  "topic": "food"
+ },
+ {
+  "hr": "peći",
+  "en": "to bake, to roast",
+  "topic": "food"
+ },
+ {
+  "hr": "rezati",
+  "en": "to cut, to slice",
+  "topic": "food"
+ },
+ {
+  "hr": "probati",
+  "en": "to try, to taste",
+  "topic": "food"
+ },
+ {
+  "hr": "jesti",
+  "en": "to eat",
+  "topic": "food"
+ },
+ {
+  "hr": "piti",
+  "en": "to drink",
+  "topic": "food"
+ },
+ {
+  "hr": "Božić",
+  "en": "Christmas",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Badnjak",
+  "en": "Christmas Eve",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Uskrs",
+  "en": "Easter",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Nova godina",
+  "en": "New Year's Day",
+  "topic": "holidays"
+ },
+ {
+  "hr": "blagdan",
+  "en": "holiday, feast day",
+  "topic": "holidays"
+ },
+ {
+  "hr": "rođendan",
+  "en": "birthday",
+  "topic": "holidays"
+ },
+ {
+  "hr": "imendan",
+  "en": "name day",
+  "topic": "holidays"
+ },
+ {
+  "hr": "vjenčanje",
+  "en": "wedding ceremony",
+  "topic": "holidays"
+ },
+ {
+  "hr": "svadba",
+  "en": "wedding celebration",
+  "topic": "holidays"
+ },
+ {
+  "hr": "mladenka",
+  "en": "bride",
+  "topic": "holidays"
+ },
+ {
+  "hr": "mladoženja",
+  "en": "groom",
+  "topic": "holidays"
+ },
+ {
+  "hr": "kum",
+  "en": "best man, godfather",
+  "topic": "holidays"
+ },
+ {
+  "hr": "kuma",
+  "en": "maid of honor, godmother",
+  "topic": "holidays"
+ },
+ {
+  "hr": "poklon",
+  "en": "gift, present",
+  "topic": "holidays"
+ },
+ {
+  "hr": "čestitka",
+  "en": "greeting card",
+  "topic": "holidays"
+ },
+ {
+  "hr": "torta",
+  "en": "cake",
+  "topic": "holidays"
+ },
+ {
+  "hr": "svjećica",
+  "en": "small candle, birthday candle",
+  "topic": "holidays"
+ },
+ {
+  "hr": "pisanica",
+  "en": "decorated Easter egg",
+  "topic": "holidays"
+ },
+ {
+  "hr": "božićno drvce",
+  "en": "Christmas tree",
+  "topic": "holidays"
+ },
+ {
+  "hr": "slaviti",
+  "en": "to celebrate",
+  "topic": "holidays"
+ },
+ {
+  "hr": "čestitati",
+  "en": "to congratulate",
+  "topic": "holidays"
+ },
+ {
+  "hr": "nazdraviti",
+  "en": "to make a toast",
+  "topic": "holidays"
+ },
+ {
+  "hr": "poželjeti",
+  "en": "to wish",
+  "topic": "holidays"
+ },
+ {
+  "hr": "pozvati",
+  "en": "to invite",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sretan Božić!",
+  "en": "Merry Christmas!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sretan Uskrs!",
+  "en": "Happy Easter!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sretna Nova godina!",
+  "en": "Happy New Year!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sretni blagdani!",
+  "en": "Happy holidays!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sretan rođendan!",
+  "en": "Happy birthday!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sretan imendan!",
+  "en": "Happy name day!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Sve najbolje!",
+  "en": "All the best!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Puno sreće i zdravlja!",
+  "en": "Wishing you lots of happiness and good health!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Želim ti sve najbolje!",
+  "en": "I wish you all the best! (informal)",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Neka ti se ostvare sve želje!",
+  "en": "May all your wishes come true!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Čestitam!",
+  "en": "Congratulations!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Čestitam vam na vjenčanju!",
+  "en": "Congratulations on your wedding!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Živjeli mladenci!",
+  "en": "Cheers to the newlyweds!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "U zdravlje!",
+  "en": "To your health!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Nazdravimo!",
+  "en": "Let's make a toast!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Hvala na pozivu!",
+  "en": "Thank you for the invitation!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Hvala na poklonu!",
+  "en": "Thank you for the gift!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Ovo je za vas.",
+  "en": "This is for you. (formal or plural)",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Hvala, također!",
+  "en": "Thank you, you too!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Kako slavite Božić?",
+  "en": "How do you celebrate Christmas?",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Kad ti je imendan?",
+  "en": "When is your name day?",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Mogu li vam pomoći?",
+  "en": "Can I help you? (formal or plural)",
+  "topic": "holidays"
+ },
+ {
+  "hr": "Baš nam je bilo lijepo!",
+  "en": "We had such a lovely time!",
+  "topic": "holidays"
+ },
+ {
+  "hr": "kuća",
+  "en": "house",
+  "topic": "home"
+ },
+ {
+  "hr": "stan",
+  "en": "apartment",
+  "topic": "home"
+ },
+ {
+  "hr": "hodnik",
+  "en": "hallway",
+  "topic": "home"
+ },
+ {
+  "hr": "dnevni boravak",
+  "en": "living room",
+  "topic": "home"
+ },
+ {
+  "hr": "kuhinja",
+  "en": "kitchen",
+  "topic": "home"
+ },
+ {
+  "hr": "blagovaonica",
+  "en": "dining room",
+  "topic": "home"
+ },
+ {
+  "hr": "kupaonica",
+  "en": "bathroom",
+  "topic": "home"
+ },
+ {
+  "hr": "spavaća soba",
+  "en": "bedroom",
+  "topic": "home"
+ },
+ {
+  "hr": "balkon",
+  "en": "balcony",
+  "topic": "home"
+ },
+ {
+  "hr": "podrum",
+  "en": "basement",
+  "topic": "home"
+ },
+ {
+  "hr": "vrt",
+  "en": "garden",
+  "topic": "home"
+ },
+ {
+  "hr": "dvorište",
+  "en": "yard",
+  "topic": "home"
+ },
+ {
+  "hr": "stol",
+  "en": "table",
+  "topic": "home"
+ },
+ {
+  "hr": "stolica",
+  "en": "chair",
+  "topic": "home"
+ },
+ {
+  "hr": "kauč",
+  "en": "sofa",
+  "topic": "home"
+ },
+ {
+  "hr": "fotelja",
+  "en": "armchair",
+  "topic": "home"
+ },
+ {
+  "hr": "krevet",
+  "en": "bed",
+  "topic": "home"
+ },
+ {
+  "hr": "ormar",
+  "en": "wardrobe",
+  "topic": "home"
+ },
+ {
+  "hr": "polica",
+  "en": "shelf",
+  "topic": "home"
+ },
+ {
+  "hr": "ladica",
+  "en": "drawer",
+  "topic": "home"
+ },
+ {
+  "hr": "sudoper",
+  "en": "kitchen sink",
+  "topic": "home"
+ },
+ {
+  "hr": "perilica posuđa",
+  "en": "dishwasher",
+  "topic": "home"
+ },
+ {
+  "hr": "perilica rublja",
+  "en": "washing machine",
+  "topic": "home"
+ },
+ {
+  "hr": "usisavač",
+  "en": "vacuum cleaner",
+  "topic": "home"
+ },
+ {
+  "hr": "ručnik",
+  "en": "towel",
+  "topic": "home"
+ },
+ {
+  "hr": "Treba li vam pomoć?",
+  "en": "Do you need help?",
+  "topic": "home"
+ },
+ {
+  "hr": "Što mogu napraviti?",
+  "en": "What can I do?",
+  "topic": "home"
+ },
+ {
+  "hr": "Pustite mene!",
+  "en": "Let me do it!",
+  "topic": "home"
+ },
+ {
+  "hr": "Kamo da ovo stavim?",
+  "en": "Where should I put this?",
+  "topic": "home"
+ },
+ {
+  "hr": "Gdje je kupaonica?",
+  "en": "Where is the bathroom?",
+  "topic": "home"
+ },
+ {
+  "hr": "Trebam li izuti cipele?",
+  "en": "Should I take my shoes off?",
+  "topic": "home"
+ },
+ {
+  "hr": "Baš vam je lijepo ovdje!",
+  "en": "You have such a lovely place!",
+  "topic": "home"
+ },
+ {
+  "hr": "Mogu li otvoriti prozor?",
+  "en": "Can I open the window?",
+  "topic": "home"
+ },
+ {
+  "hr": "postaviti stol",
+  "en": "to set the table",
+  "topic": "home"
+ },
+ {
+  "hr": "raspremiti stol",
+  "en": "to clear the table",
+  "topic": "home"
+ },
+ {
+  "hr": "oprati suđe",
+  "en": "to wash the dishes",
+  "topic": "home"
+ },
+ {
+  "hr": "obrisati suđe",
+  "en": "to dry the dishes",
+  "topic": "home"
+ },
+ {
+  "hr": "isprazniti perilicu posuđa",
+  "en": "to empty the dishwasher",
+  "topic": "home"
+ },
+ {
+  "hr": "iznijeti smeće",
+  "en": "to take out the rubbish",
+  "topic": "home"
+ },
+ {
+  "hr": "usisati pod",
+  "en": "to vacuum the floor",
+  "topic": "home"
+ },
+ {
+  "hr": "obrisati prašinu",
+  "en": "to dust",
+  "topic": "home"
+ },
+ {
+  "hr": "oprati pod",
+  "en": "to mop the floor",
+  "topic": "home"
+ },
+ {
+  "hr": "pospremiti sobu",
+  "en": "to tidy the room",
+  "topic": "home"
+ },
+ {
+  "hr": "namjestiti krevet",
+  "en": "to make the bed",
+  "topic": "home"
+ },
+ {
+  "hr": "oprati rublje",
+  "en": "to do the laundry",
+  "topic": "home"
+ },
+ {
+  "hr": "objesiti rublje",
+  "en": "to hang out the laundry",
+  "topic": "home"
+ },
+ {
+  "hr": "zaliti cvijeće",
+  "en": "to water the flowers",
+  "topic": "home"
+ },
+ {
+  "hr": "pokositi travu",
+  "en": "to mow the lawn",
+  "topic": "home"
+ },
+ {
+  "hr": "raditi u vrtu",
+  "en": "to work in the garden",
+  "topic": "home"
+ },
+ {
+  "hr": "Kakvo je vrijeme?",
+  "en": "What's the weather like?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Danas je lijepo vrijeme.",
+  "en": "The weather is nice today.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Baš je vruće!",
+  "en": "It's really hot!",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Malo je hladno.",
+  "en": "It's a bit cold.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Pada kiša.",
+  "en": "It's raining.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "sunce",
+  "en": "sun",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "kiša",
+  "en": "rain",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "snijeg",
+  "en": "snow",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "vjetar",
+  "en": "wind",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "oblačno",
+  "en": "cloudy",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Što radite danas?",
+  "en": "What are you doing today?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Imate li planova za vikend?",
+  "en": "Do you have any plans for the weekend?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Hoćemo li na kavu?",
+  "en": "Shall we go for a coffee?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Vidimo se sutra!",
+  "en": "See you tomorrow!",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "planirati",
+  "en": "to plan",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "vikend",
+  "en": "weekend",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "sutra",
+  "en": "tomorrow",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "večeras",
+  "en": "this evening",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Kako je na poslu?",
+  "en": "How are things at work?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Čime se bavite?",
+  "en": "What do you do for a living?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Gdje radite?",
+  "en": "Where do you work?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Imam puno posla.",
+  "en": "I have a lot of work to do.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "posao",
+  "en": "work; job",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "raditi",
+  "en": "to work",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "ured",
+  "en": "office",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "godišnji odmor",
+  "en": "annual leave; vacation",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Kako je prošao put?",
+  "en": "How was the journey?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Koliko dugo ostajete?",
+  "en": "How long are you staying?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Kada se vraćate?",
+  "en": "When are you coming back?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Sretan put!",
+  "en": "Have a good trip!",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "putovati",
+  "en": "to travel",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "putovanje",
+  "en": "trip; journey",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "stići",
+  "en": "to arrive",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "vratiti se",
+  "en": "to return; to come back",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Drago mi je.",
+  "en": "Nice to meet you.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Hvala lijepa!",
+  "en": "Thank you very much!",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Nema na čemu.",
+  "en": "You're welcome.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Oprostite.",
+  "en": "Excuse me; I'm sorry.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Molim vas.",
+  "en": "Please.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Pozdravite sve!",
+  "en": "Say hello to everyone!",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Slažem se.",
+  "en": "I agree.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "I ja tako mislim.",
+  "en": "I think so too.",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Može!",
+  "en": "Sounds good!",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Stvarno?",
+  "en": "Really?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Što vi mislite?",
+  "en": "What do you think?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Možete li ponoviti?",
+  "en": "Could you repeat that?",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "razumjeti",
+  "en": "to understand",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "pitati",
+  "en": "to ask",
+  "topic": "small_talk"
+ },
+ {
+  "hr": "Kako se danas osjećaš?",
+  "en": "How are you feeling today?",
+  "topic": "health"
+ },
+ {
+  "hr": "Je li vam bolje?",
+  "en": "Are you feeling better? (formal or plural)",
+  "topic": "health"
+ },
+ {
+  "hr": "Kako je baka?",
+  "en": "How is Grandma?",
+  "topic": "health"
+ },
+ {
+  "hr": "Što te boli?",
+  "en": "What hurts?",
+  "topic": "health"
+ },
+ {
+  "hr": "Imaš li temperaturu?",
+  "en": "Do you have a fever?",
+  "topic": "health"
+ },
+ {
+  "hr": "Treba li ti što?",
+  "en": "Do you need anything?",
+  "topic": "health"
+ },
+ {
+  "hr": "Hoćeš li malo čaja?",
+  "en": "Would you like some tea?",
+  "topic": "health"
+ },
+ {
+  "hr": "Odmori se!",
+  "en": "Get some rest!",
+  "topic": "health"
+ },
+ {
+  "hr": "Brzo ozdravi!",
+  "en": "Get well soon!",
+  "topic": "health"
+ },
+ {
+  "hr": "Dobro sam, hvala.",
+  "en": "I'm fine, thank you.",
+  "topic": "health"
+ },
+ {
+  "hr": "Nije mi dobro.",
+  "en": "I don't feel well.",
+  "topic": "health"
+ },
+ {
+  "hr": "Malo sam umoran/umorna.",
+  "en": "I'm a little tired. (male/female speaker)",
+  "topic": "health"
+ },
+ {
+  "hr": "Nisam dobro spavao/spavala.",
+  "en": "I didn't sleep well. (male/female speaker)",
+  "topic": "health"
+ },
+ {
+  "hr": "Boli me glava.",
+  "en": "I have a headache.",
+  "topic": "health"
+ },
+ {
+  "hr": "Boli me grlo.",
+  "en": "I have a sore throat.",
+  "topic": "health"
+ },
+ {
+  "hr": "Boli me trbuh.",
+  "en": "My stomach hurts.",
+  "topic": "health"
+ },
+ {
+  "hr": "Vrti mi se.",
+  "en": "I feel dizzy.",
+  "topic": "health"
+ },
+ {
+  "hr": "Muka mi je.",
+  "en": "I feel nauseous.",
+  "topic": "health"
+ },
+ {
+  "hr": "Curi mi nos.",
+  "en": "I have a runny nose.",
+  "topic": "health"
+ },
+ {
+  "hr": "Imam temperaturu.",
+  "en": "I have a fever.",
+  "topic": "health"
+ },
+ {
+  "hr": "Mislim da sam se prehladio/prehladila.",
+  "en": "I think I've caught a cold. (male/female speaker)",
+  "topic": "health"
+ },
+ {
+  "hr": "Moram liječniku.",
+  "en": "I need to see a doctor.",
+  "topic": "health"
+ },
+ {
+  "hr": "Gdje je najbliža ljekarna?",
+  "en": "Where is the nearest pharmacy?",
+  "topic": "health"
+ },
+ {
+  "hr": "Imate li nešto protiv bolova?",
+  "en": "Do you have anything for pain?",
+  "topic": "health"
+ },
+ {
+  "hr": "Već mi je bolje.",
+  "en": "I'm feeling better already.",
+  "topic": "health"
+ },
+ {
+  "hr": "zdravlje",
+  "en": "health",
+  "topic": "health"
+ },
+ {
+  "hr": "bolest",
+  "en": "illness",
+  "topic": "health"
+ },
+ {
+  "hr": "prehlada",
+  "en": "cold (illness)",
+  "topic": "health"
+ },
+ {
+  "hr": "gripa",
+  "en": "flu",
+  "topic": "health"
+ },
+ {
+  "hr": "kašalj",
+  "en": "cough",
+  "topic": "health"
+ },
+ {
+  "hr": "glavobolja",
+  "en": "headache",
+  "topic": "health"
+ },
+ {
+  "hr": "temperatura",
+  "en": "temperature; fever",
+  "topic": "health"
+ },
+ {
+  "hr": "bol",
+  "en": "pain",
+  "topic": "health"
+ },
+ {
+  "hr": "umor",
+  "en": "tiredness",
+  "topic": "health"
+ },
+ {
+  "hr": "liječnik",
+  "en": "doctor (male)",
+  "topic": "health"
+ },
+ {
+  "hr": "pregled",
+  "en": "medical examination; check-up",
+  "topic": "health"
+ },
+ {
+  "hr": "ljekarna",
+  "en": "pharmacy",
+  "topic": "health"
+ },
+ {
+  "hr": "lijek",
+  "en": "medicine; medication",
+  "topic": "health"
+ },
+ {
+  "hr": "tableta",
+  "en": "tablet; pill",
+  "topic": "health"
+ },
+ {
+  "hr": "recept",
+  "en": "prescription",
+  "topic": "health"
+ },
+ {
+  "hr": "toplomjer",
+  "en": "thermometer",
+  "topic": "health"
+ },
+ {
+  "hr": "hitna pomoć",
+  "en": "emergency medical service; ambulance",
+  "topic": "health"
+ },
+ {
+  "hr": "boljeti",
+  "en": "to hurt; to ache",
+  "topic": "health"
+ },
+ {
+  "hr": "kašljati",
+  "en": "to cough",
+  "topic": "health"
+ },
+ {
+  "hr": "kihati",
+  "en": "to sneeze",
+  "topic": "health"
+ },
+ {
+  "hr": "odmarati se",
+  "en": "to rest",
+  "topic": "health"
+ },
+ {
+  "hr": "spavati",
+  "en": "to sleep",
+  "topic": "health"
+ },
+ {
+  "hr": "ozdraviti",
+  "en": "to get well; to recover",
+  "topic": "health"
+ },
+ {
+  "hr": "naručiti se",
+  "en": "to make an appointment",
+  "topic": "health"
+ }
+]

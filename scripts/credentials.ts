@@ -2,7 +2,7 @@
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
-import { Credentials } from "../src/chatgpt/oauth.ts";
+import { Credentials, refresh } from "../src/chatgpt/oauth.ts";
 
 export const SECRETS_DIR = ".secrets";
 export const CREDENTIALS_FILE = `${SECRETS_DIR}/chatgpt.json`;
@@ -30,3 +30,13 @@ export const readCredentials = readJson(CREDENTIALS_FILE).pipe(
       : Schema.decodeUnknownEffect(Credentials)(json),
   ),
 );
+
+/** A valid access token from `.secrets/chatgpt.json`, refreshing (and saving) it when expired. */
+export const localAccessToken = Effect.gen(function* () {
+  let credentials = yield* readCredentials;
+  if (credentials.expiresAt - Date.now() < 60_000) {
+    credentials = yield* refresh(credentials);
+    yield* writeJson(CREDENTIALS_FILE, credentials);
+  }
+  return credentials.accessToken;
+});

@@ -34,7 +34,7 @@ export class AccessToken extends Context.Service<
 >()("razgovor/AccessToken") {}
 
 /** The default model. Check `/v1/models` (scripts/spike.ts) when it changes. */
-export const DEFAULT_MODEL = "gpt-6.2-sol";
+export const DEFAULT_MODEL = "gpt-6.3-astra";
 
 const FORBIDDEN_FIELDS = [
   "background",
