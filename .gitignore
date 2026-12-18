@@ -1,0 +1,12 @@
+# Reference clones of Effect and Alchemy, for reading only
+upstream/
+
+node_modules/
+dist/
+.alchemy/
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.tsbuildinfo
