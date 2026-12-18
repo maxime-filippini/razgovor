@@ -1,0 +1,38 @@
+:root {
+  --bg: #fbfaf7; --fg: #1d1d1f; --muted: #6b6b70; --line: #e6e3dc; --accent: #c8102e;
+  --new: #6b7280; --shaky: #b45309; --solid: #15803d;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151517; --fg: #ececef; --muted: #9a9aa2; --line: #2c2c31; --new: #9ca3af; --shaky: #f59e0b; --solid: #4ade80; }
+}
+body { margin: 0; }
+.shell { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+nav { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+nav .brand { font-weight: 700; color: var(--accent); margin-right: auto; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a.active { color: var(--fg); font-weight: 600; }
+a { color: var(--accent); }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 1.5em; } h2.day { color: var(--muted); font-weight: 500; font-size: .9rem; }
+.muted { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: .85rem; }
+.chip.active { border-color: var(--fg); font-weight: 600; }
+.chips input { margin-left: auto; }
+.tag { font-size: .75rem; border-radius: 4px; padding: 1px 6px; margin-left: 8px; border: 1px solid var(--line); color: var(--muted); }
+.state-new { color: var(--new); } .state-shaky { color: var(--shaky); } .state-solid { color: var(--solid); }
+ul.mistakes, ul.lessons, ul.sentences { list-style: none; padding: 0; }
+ul.mistakes li, ul.lessons li, ul.sentences li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mistakes p { margin: 2px 0; } .pair s, .sentences s { color: var(--muted); } .sentence { font-style: italic; }
+table.vocab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.vocab th { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); padding: 6px 4px; }
+.vocab td { border-bottom: 1px solid var(--line); padding: 6px 4px; } .vocab td.hr { font-weight: 600; }
+input[type="text"], input[type="search"] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); }
+.lesson .explanation { line-height: 1.55; }
+ol.exercises li { margin: 14px 0; } ol.exercises label { display: flex; flex-direction: column; gap: 6px; }
+.kind { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.answer.right { color: var(--solid); } .answer.wrong { color: var(--shaky); text-decoration: line-through; }
+.feedback { margin: 4px 0 0; font-size: .9rem; }
+button[type="submit"] { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0; background: var(--accent); color: white; cursor: pointer; }
+button[disabled] { opacity: .6; }
+.score { font-weight: 600; }

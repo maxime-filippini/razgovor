@@ -7,10 +7,11 @@
     "dev": "alchemy dev",
     "deploy": "alchemy deploy",
     "destroy": "alchemy destroy",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
     "test": "vitest run",
     "login": "bun scripts/login.ts",
-    "spike": "bun scripts/spike.ts"
+    "spike": "bun scripts/spike.ts",
+    "push-tokens": "bun scripts/push-tokens.ts"
   },
   "dependencies": {
     "@effect/ai-openai": "4.2.1",
