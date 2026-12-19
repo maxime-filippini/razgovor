@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyUse, DAY, freshProgress, isDue, isMisused, MAX_INTERVAL_DAYS, type WordProgress } from "../src/words.ts";
+import { applyUse, DAY, freshProgress, isDue, isMisused, MAX_INTERVAL_DAYS, wordKind, type WordProgress } from "../src/words.ts";
 
 const t0 = Date.UTC(2026, 11, 1, 12);
 
@@ -47,5 +47,15 @@ describe("word state transitions", () => {
     const a = applyUse(freshProgress, true, t0);
     expect(isDue(a, t0 + DAY - 1)).toBe(false);
     expect(isDue(a, t0 + DAY)).toBe(true);
+  });
+});
+
+describe("wordKind", () => {
+  it("treats several words as a phrase, but a reflexive verb as a word", () => {
+    expect(wordKind("kuća")).toBe("word");
+    expect(wordKind("bojati se")).toBe("word");
+    expect(wordKind("nema veze")).toBe("phrase");
+    expect(wordKind(" Dobar tek! ")).toBe("phrase");
+    expect(wordKind("ne brini se")).toBe("phrase");
   });
 });

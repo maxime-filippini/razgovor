@@ -6,5 +6,6 @@ export const AppRoute = Route.union({
   Lessons: Route.make("/lessons"),
   Lesson: Route.make("/lessons/:id", { params: { id: Schema.String } }),
   Vocab: Route.make("/vocab"),
+  Phrases: Route.make("/phrases"),
   NotFound: Route.make("/*"),
 });

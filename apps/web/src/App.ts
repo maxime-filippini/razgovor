@@ -4,7 +4,7 @@ import { Html, HtmlHead } from "effect/ui/html";
 import { LessonPage } from "./pages/Lesson.ts";
 import { LessonsPage } from "./pages/Lessons.ts";
 import { MistakesPage } from "./pages/Mistakes.ts";
-import { VocabPage } from "./pages/Vocab.ts";
+import { PhrasesPage, VocabPage } from "./pages/Vocab.ts";
 import { AppRoute } from "./routes.ts";
 
 export const AppMessage = UiSchema.TaggedEnum({ ChangedRoute: { route: AppRoute } });
@@ -28,6 +28,7 @@ export const App = Html.component({
         tab("Mistakes", AppRoute.Mistakes.href(), route._tag === "Mistakes"),
         tab("Lessons", AppRoute.Lessons.href(), route._tag === "Lessons" || route._tag === "Lesson"),
         tab("Vocab", AppRoute.Vocab.href(), route._tag === "Vocab"),
+        tab("Phrases", AppRoute.Phrases.href(), route._tag === "Phrases"),
       ),
       h.main(
         AppRoute.match(route, {
@@ -35,6 +36,7 @@ export const App = Html.component({
           Lessons: (r) => LessonsPage(h, { key: AppRoute.printPath(r) }),
           Lesson: (r) => LessonPage(h, { key: AppRoute.printPath(r), props: { id: r.params.id } }),
           Vocab: (r) => VocabPage(h, { key: AppRoute.printPath(r) }),
+          Phrases: (r) => PhrasesPage(h, { key: AppRoute.printPath(r) }),
           NotFound: () => h.p("Page not found."),
         }),
       ),

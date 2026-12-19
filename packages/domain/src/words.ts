@@ -18,6 +18,14 @@ export interface WordProgress {
   readonly lastMisusedAt: number | null;
 }
 
+export type WordKind = "word" | "phrase";
+
+/** A guess for entries that don't say: several words are a phrase, but a reflexive verb ("bojati se") is a word. */
+export const wordKind = (hr: string): WordKind => {
+  const parts = hr.trim().split(/\s+/);
+  return parts.length === 1 || (parts.length === 2 && parts[1] === "se") ? "word" : "phrase";
+};
+
 export const DAY = 24 * 60 * 60 * 1000;
 export const MAX_INTERVAL_DAYS = 60;
 

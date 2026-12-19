@@ -8,7 +8,7 @@
  */
 import { Exercise, Grade, Mistake, Pattern, Sentence, WordState } from "@razgovor/api/Api";
 import type { LogUpdate } from "@razgovor/domain/replyLog";
-import type { WordProgress } from "@razgovor/domain/words";
+import { wordKind, type WordKind, type WordProgress } from "@razgovor/domain/words";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -35,6 +35,7 @@ export const Word = Schema.Struct({
   source: Schema.String,
   /** Explanation for words saved with /save. */
   note: Schema.NullOr(Schema.String),
+  kind: Schema.Literals(["word", "phrase"]),
   state: WordState,
   intervalDays: Schema.Number,
   dueAt: Schema.NullOr(Schema.Number),
@@ -277,14 +278,21 @@ export const make = Effect.gen(function* () {
         }),
       ),
     wordById: (id: number) => run(wordById(id)),
-    addWord: (w: { readonly hr: string; readonly en: string; readonly topic: string | null; readonly source: string; readonly createdAt: number }) =>
-      exec(sql`INSERT OR IGNORE INTO words ${sql.insert({ ...w, hr: w.hr.trim(), en: w.en.trim() })}`),
+    addWord: (w: {
+      readonly hr: string;
+      readonly en: string;
+      readonly topic: string | null;
+      readonly source: string;
+      readonly kind?: WordKind;
+      readonly createdAt: number;
+    }) =>
+      exec(sql`INSERT OR IGNORE INTO words ${sql.insert({ ...w, hr: w.hr.trim(), en: w.en.trim(), kind: w.kind ?? wordKind(w.hr) })}`),
     /** Insert a saved word, or give an existing one this meaning and note. Returns its id. */
-    saveWord: (w: { readonly hr: string; readonly en: string; readonly note: string; readonly createdAt: number }) =>
+    saveWord: (w: { readonly hr: string; readonly en: string; readonly note: string; readonly kind: WordKind; readonly createdAt: number }) =>
       Effect.gen(function* () {
         const hr = w.hr.trim();
-        yield* sql`INSERT INTO words ${sql.insert({ hr, en: w.en.trim(), note: w.note.trim(), topic: null, source: "saved", createdAt: w.createdAt })}
-          ON CONFLICT(hr) DO UPDATE SET en = excluded.en, note = excluded.note`;
+        yield* sql`INSERT INTO words ${sql.insert({ hr, en: w.en.trim(), note: w.note.trim(), kind: w.kind, topic: null, source: "saved", createdAt: w.createdAt })}
+          ON CONFLICT(hr) DO UPDATE SET en = excluded.en, note = excluded.note, kind = excluded.kind`;
         const rows = yield* sql<{ id: number }>`SELECT id FROM words WHERE hr = ${hr}`;
         return rows[0]!.id;
       }).pipe(Effect.orDie),

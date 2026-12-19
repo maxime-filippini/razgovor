@@ -328,7 +328,8 @@ export const make = <R, RT = never>(options: {
           const word = yield* db.wordByHr(v.word);
           if (Option.isSome(word)) yield* db.saveProgress(word.value.id, applyUse(word.value, v.correct, p.now));
         }
-        for (const w of a.new_words) yield* db.addWord({ hr: w.hr, en: w.en, topic: null, source: w.source, createdAt: p.now });
+        for (const w of a.new_words)
+          yield* db.addWord({ hr: w.hr, en: w.en, topic: null, source: w.source, kind: w.kind, createdAt: p.now });
         for (const f of a.facts) yield* db.addFact(f, p.now);
         for (const f of a.follow_ups) {
           const hours = Math.min(Math.max(f.in_hours, 1), 24 * 14);
@@ -422,8 +423,8 @@ export const make = <R, RT = never>(options: {
           yield* tg.send("Ne mogu sad do modela, pokušaj kasnije. (Couldn't reach the model, nothing saved.)");
           return;
         }
-        const { hr, en, note } = saved.value;
-        yield* db.saveWord({ hr, en, note, createdAt: Date.now() });
+        const { hr, en, kind, note } = saved.value;
+        yield* db.saveWord({ hr, en, note, kind, createdAt: Date.now() });
         yield* tg.send(`📌 ${hr} — ${en}
 
 ${note}`);
@@ -823,6 +824,7 @@ ${note}`);
               topic: w.topic,
               source: w.source,
               note: w.note,
+              kind: w.kind,
               state: w.state,
               dueAt: w.dueAt,
               usedCount: w.usedCount,

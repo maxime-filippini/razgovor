@@ -37,8 +37,11 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
 - Each word or phrase has a state: `new → shaky → solid`.
 - **Seed deck:** about 300 words and phrases for family life, generated once by the model and committed as an editable JSON file in the repo. Topics: family members, food and cooking, holidays and celebrations, home, small talk, health. Prefer useful phrases ("Dobar tek!" / "Enjoy your meal!") over single words. Early chats steer toward these topics.
 - **Target words:** each reply gets 3–5 target words in context (misused, shaky, or due for review). The bot must either **use them naturally** (I see them in use) or **ask something whose answer needs them** (I'm pushed to use them). Each correct use promotes the word.
-- **Saving words myself:** `/save ovakvo vrijeme` adds a word or phrase I saw to the vocab. The model (with Petra's message it came from as context) gives its general form (dictionary form, or the phrase in its base form), its meaning, and a short note: gender and key forms of each word, how they agree, and one more example. The bot replies with that entry, and the Vocab page shows the note. Saving an existing word updates its meaning and note. Saved words then become target words like the others.
-  - Without `/save`, the vocab grows only from the analysis: the Croatian for English words I drop in, and up to 2 useful words per Petra reply.
+- **Phrases, not only words:** idioms, expressions and set phrases ("nema veze", "ovakvo vrijeme") are learned too.
+  - **Decision: a phrase is a vocab entry with `kind = phrase`, not a separate table.** Phrases go through the same loop as words (states, target words, quizzes, use tracked by the analysis); only the web app shows them on their own page. Why: the first `/save ovakvo vrijeme` was reduced to the single word "ovakav", and I want to learn expressions as expressions.
+  - Petra uses common everyday expressions now and then (not rare, old-fashioned or regional idioms).
+- **Saving words myself:** `/save ovakvo vrijeme` adds a word or phrase I saw. Several words are always saved as a phrase, never reduced to one word (a reflexive verb with "se" counts as one word). The model (with Petra's message it came from as context) gives its general form (dictionary form for a word; for a phrase, the same words in their quoted form), its meaning (for an idiom, what it means, not word for word), and a short note: for a phrase, its literal meaning and when people say it; gender and key forms of each word, how they agree, and one more example. The bot replies with that entry, and the Vocab or Phrases page shows the note. Saving an existing entry updates its meaning, note and kind.
+  - Without `/save`, the vocab grows only from the analysis: the Croatian for English words I drop in, and up to 2 useful words or expressions per Petra reply (an expression is preferred when there is one).
 - **Quizzes:** due words also arrive as occasional one-line Telegram quizzes. This is light spaced repetition; there is no separate flashcard app.
 
 ### 3. Per-message analysis
@@ -61,7 +64,7 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
 
 ### 5. Web app
 
-Three views: **Mistakes**, **Lessons**, **Vocab**. Nothing else in v1.
+Four views: **Mistakes**, **Lessons**, **Vocab** and **Phrases**. Nothing else in v1.
 
 ### 6. Reply logging (data for the future accountability app)
 

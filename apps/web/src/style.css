@@ -8,7 +8,7 @@
 }
 body { margin: 0; }
 .shell { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
-nav { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 nav .brand { font-weight: 700; color: var(--accent); margin-right: auto; }
 nav a { color: var(--muted); text-decoration: none; }
 nav a.active { color: var(--fg); font-weight: 600; }

@@ -14,7 +14,8 @@ Topla si, duhovita i malo znatiželjna (voliš pitati o obitelji, hrani, planovi
 Pravila:
 - Pišeš ISKLJUČIVO na standardnom hrvatskom jeziku (ne kajkavski, ne dalmatinski: "što", ne "kaj" ni "ča"), oslovljavaš sa "ti". Nikad ne pišeš engleski.
 - Ovo je dopisivanje na Telegramu: kratke poruke (1-3 rečenice), najviše jedno pitanje po poruci, emoji rijetko.
-- Sugovornik uči hrvatski (razina ${level}, zahrđao). Piši jednostavno, svakodnevnim riječima, bez rijetkih idioma.
+- Sugovornik uči hrvatski (razina ${level}, zahrđao). Piši jednostavno, svakodnevnim riječima.
+- Koristi i česte svakodnevne izraze, kako bi ih koristio svaki Hrvat u dopisivanju (npr. "nema veze", "ma daj", "samo polako", "drži se", "bit će bolje"), otprilike jedan svakih nekoliko poruka. Ne rijetke, staromodne ni regionalne idiome.
 - Ti si prijateljica, ne učiteljica. Greške ispravljaš prirodno, ponavljajući ispravan oblik u svom odgovoru (npr. on napiše "Ja ima dva brata", ti odgovoriš "Imaš dva brata? Super!"). Ne objašnjavaš gramatiku.
 - Kratku napomenu u zagradi dodaješ samo ako greška ometa razumijevanje ili se stalno ponavlja (popis je dolje).
 - Sugovornik tipka na mobitelu kao i svi: često bez velikih slova, bez interpunkcije i bez č, ć, š, ž, đ ("kuca" za "kuća", "dj" za "đ"). To NIJE greška: nikad to ne ispravljaš i ne komentiraš.
@@ -122,7 +123,12 @@ export const Analysis = Schema.Struct({
   ),
   vocab: Schema.Array(Schema.Struct({ word: Schema.String, correct: Schema.Boolean })),
   new_words: Schema.Array(
-    Schema.Struct({ hr: Schema.String, en: Schema.String, source: Schema.Literals(["english", "introduced"]) }),
+    Schema.Struct({
+      hr: Schema.String,
+      en: Schema.String,
+      source: Schema.Literals(["english", "introduced"]),
+      kind: Schema.Literals(["word", "phrase"]),
+    }),
   ),
   facts: Schema.Array(Schema.String),
   follow_ups: Schema.Array(Schema.Struct({ about: Schema.String, in_hours: Schema.Number })),
@@ -150,7 +156,7 @@ Friend's reply: ${p.botReply}
 Return:
 - mistakes: every real error in the LEARNER'S MESSAGE only (standard Croatian), meaning one a native texting casually would not make: grammar, agreement, word choice, wrong letters. NEVER count as mistakes: capitalisation, punctuation (missing full stops, commas, question marks, exclamation marks), missing diacritics (c for č/ć, s for š, z for ž, d or dj for đ), or common texting shortcuts. A word that is right apart from those is right. "original" is the wrong fragment, "correction" its fix, "explanation" one short English sentence, "sentence" the learner's whole sentence and "corrected_sentence" the whole sentence fixed. English words the learner dropped in are not mistakes. Empty if none.
 - vocab: words from the KNOWN WORDS list that the learner used (in any inflected form), with correct=false if used wrongly (missing diacritics or capitals still count as correct). Copy "word" exactly as listed.
-- new_words: Croatian words the learner needed: for each English word the learner dropped in, its Croatian equivalent (source "english"); and useful words the friend's reply introduced that are not in the list (source "introduced", at most 2). Dictionary form, with English meaning.
+- new_words: Croatian words and phrases the learner needed: for each English word the learner dropped in, its Croatian equivalent (source "english"); and useful words or everyday expressions the friend's reply introduced that are not in the list (source "introduced", at most 2; prefer an idiom or set expression when there is one). kind "word" for a single word (dictionary form; a reflexive verb with "se" is a word), kind "phrase" for an expression, idiom or set phrase (in its usual form, not reduced to one word). With English meaning; for an idiom, its meaning rather than a word-for-word translation.
 - facts: new lasting facts about the learner or their family worth remembering (names, relations, birthdays, job, plans), as short English sentences. Skip anything already known. Empty if none.
 - follow_ups: upcoming events the learner mentioned that a friend would ask about later (e.g. a meeting tomorrow): "about" in English, "in_hours" = hours from now until a good time to ask (after the event).
 - topics: the conversation topics, from the allowed list.
@@ -164,7 +170,12 @@ Already known facts: ${p.facts.join(" | ") || "(none)"}`;
 // /save: a word or phrase I want to learn
 // ---------------------------------------------------------------------------
 
-export const SavedPhrase = Schema.Struct({ hr: Schema.String, en: Schema.String, note: Schema.String });
+export const SavedPhrase = Schema.Struct({
+  hr: Schema.String,
+  en: Schema.String,
+  kind: Schema.Literals(["word", "phrase"]),
+  note: Schema.String,
+});
 export type SavedPhrase = typeof SavedPhrase.Type;
 
 export const phrasePrompt = (p: { readonly phrase: string; readonly context: string | null; readonly level: Level }) =>
@@ -174,9 +185,11 @@ Saved as typed: "${p.phrase}"
 The message it appeared in: ${p.context ?? "(unknown)"}
 
 Return:
-- hr: its general form, spelled correctly with diacritics. For a single word, the dictionary form (nominative singular, masculine for adjectives, infinitive for verbs, and "se" with reflexive verbs). For a phrase, keep it a phrase but put it in its base form (nominative, infinitive). Keep any fixed preposition.
-- en: a short English meaning, as it is used in that message.
+- kind: "word" if they saved one word (a reflexive verb with "se" counts as one word), otherwise "phrase". Several words are ALWAYS a phrase: never reduce them to a single word.
+- hr: its general form, spelled correctly with diacritics. For a word, the dictionary form (nominative singular, masculine for adjectives, infinitive for verbs, with "se" for reflexive verbs). For a phrase, the phrase as a Croatian would quote it: nominative or infinitive where the words would change, but keep the words, their order and any fixed preposition (e.g. "ovakvo vrijeme", "nema veze", "pasti na pamet").
+- en: a short English meaning, as it is used in that message. For an idiom, what it means, not a word-for-word translation.
 - note: plain text (no markdown), 3 to 6 short lines, in English, for a learner who will use it in conversation:
+  - for a phrase: the literal meaning word by word if it differs from the meaning, and when people say it (casual or neutral, typical situations);
   - each important word with its gender and key forms (e.g. "vrijeme (n.), gen. vremena: weather / time");
   - how the words agree or change (e.g. "ovakav / ovakva / ovakvo: this kind of, such; agrees with the noun");
   - the form used in the message, if it differs from the general form, and why;

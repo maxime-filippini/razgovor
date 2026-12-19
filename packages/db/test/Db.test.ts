@@ -29,6 +29,34 @@ const TestDb = Layer.effect(
 
 const run = <A, E>(effect: Effect.Effect<A, E, Db>) => Effect.runPromise(effect.pipe(Effect.provide(TestDb)));
 
+describe("migrations", () => {
+  it("0003 marks existing multi-word entries as phrases, but not reflexive verbs", () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const sql = yield* SqlClient.SqlClient;
+        const files = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+        const apply = (f: string) =>
+          Effect.forEach(
+            readFileSync(new URL(f, dir), "utf8").split(/;\s*$/m).map((s) => s.trim()).filter(Boolean),
+            (statement) => sql.unsafe(statement),
+          );
+        for (const f of files.filter((f) => f < "0003")) yield* apply(f);
+        for (const hr of ["kuća", "bojati se", "Dobar tek!", "nema veze", "ne brini se"]) {
+          yield* sql`INSERT INTO words (hr, en, source, created_at) VALUES (${hr}, 'x', 'seed', 1)`;
+        }
+        yield* apply(files.find((f) => f.startsWith("0003"))!);
+        const rows = yield* sql<{ hr: string; kind: string }>`SELECT hr, kind FROM words ORDER BY id`;
+        expect(Object.fromEntries(rows.map((r) => [r.hr, r.kind]))).toEqual({
+          kuća: "word",
+          "bojati se": "word",
+          "Dobar tek!": "phrase",
+          "nema veze": "phrase",
+          "ne brini se": "phrase",
+        });
+      }).pipe(Effect.provide(SqliteClient.layer({ filename: ":memory:", ...transforms }))),
+    ));
+});
+
 describe("Db", () => {
   it("round-trips words through the row schema", () =>
     run(
@@ -69,16 +97,17 @@ describe("Db", () => {
       Effect.gen(function* () {
         const db = yield* Db;
         yield* db.addWord({ hr: "vrijeme", en: "time", topic: null, source: "seed", createdAt: 1 });
-        const a = yield* db.saveWord({ hr: "ovakvo vrijeme", en: "such weather", note: "n.", createdAt: 2 });
-        const b = yield* db.saveWord({ hr: " ovakvo vrijeme ", en: "this kind of weather", note: "neuter", createdAt: 3 });
+        const a = yield* db.saveWord({ hr: "ovakvo vrijeme", en: "such weather", note: "n.", kind: "phrase", createdAt: 2 });
+        const b = yield* db.saveWord({ hr: " ovakvo vrijeme ", en: "this kind of weather", note: "neuter", kind: "phrase", createdAt: 3 });
         expect(b).toBe(a);
         expect(Option.getOrThrow(yield* db.wordById(a))).toMatchObject({
           en: "this kind of weather",
           note: "neuter",
           source: "saved",
+          kind: "phrase",
           state: "new",
         });
-        expect(Option.getOrThrow(yield* db.wordByHr("vrijeme")).note).toBeNull();
+        expect(Option.getOrThrow(yield* db.wordByHr("vrijeme"))).toMatchObject({ note: null, kind: "word" });
       }),
     ));
 
