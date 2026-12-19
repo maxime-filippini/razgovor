@@ -29,6 +29,7 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import deck from "../seed/deck.json";
+import { MODELS, type Job } from "./models.ts";
 import * as P from "./prompts.ts";
 
 const HOUR = 60 * 60 * 1000;
@@ -57,7 +58,6 @@ export const config = Config.all({
   /** Empty at first (setup mode), so read as text. */
   chatId: Config.option(Config.String("TELEGRAM_CHAT_ID")),
   timeZone: Config.String("TIMEZONE").pipe(Config.withDefault("Europe/Zagreb")),
-  modelName: Config.String("MODEL").pipe(Config.withDefault(PlanModel.DEFAULT_MODEL)),
   appUrl: Config.option(Config.String("APP_URL")),
   telegramApi: Config.String("TELEGRAM_API").pipe(Config.withDefault("https://api.telegram.org")),
 });
@@ -106,7 +106,7 @@ export const make = <R, RT = never>(options: {
 }) =>
   Effect.gen(function* () {
     const db = yield* Db;
-    const { botToken, timeZone, modelName, appUrl, telegramApi } = options.config;
+    const { botToken, timeZone, appUrl, telegramApi } = options.config;
     const chatId = Option.getOrUndefined(options.config.chatId.pipe(Option.map(Number), Option.filter(Number.isFinite)));
     const tg = yield* Tg.Telegram.pipe(
       Effect.provide(Tg.layer({ token: botToken, chatId: chatId ?? 0, apiUrl: telegramApi })),
@@ -121,7 +121,8 @@ export const make = <R, RT = never>(options: {
     }
 
     // --- the model ------------------------------------------------------
-    const modelLayer = PlanModel.layer(modelName);
+    // Each call picks its own model and effort (models.ts) on top of this layer.
+    const modelLayer = PlanModel.layer();
     const credentials = db.kv.getJson("credentials", StoredCredentials);
 
     const refreshLocked = Effect.gen(function* () {
@@ -179,13 +180,14 @@ export const make = <R, RT = never>(options: {
         }
       });
 
-    /** Run a model call. None when the model is unavailable: callers stay quiet. */
-    const withModel = <A>(label: string, effect: Effect.Effect<A, AiError.AiError, LanguageModel.LanguageModel>) =>
+    /** Run a model call for a job. None when the model is unavailable: callers stay quiet. */
+    const withModel = <A>(job: Job, effect: Effect.Effect<A, AiError.AiError, LanguageModel.LanguageModel>, label: string = job) =>
       Effect.gen(function* () {
         const blockedUntil = Number(Option.getOrElse(yield* db.kv.get("model_blocked_until"), () => "0"));
         if (blockedUntil > Date.now()) return Option.none<A>();
         if (Option.isSome(yield* db.kv.get("model_auth_error"))) return Option.none<A>();
         return yield* effect.pipe(
+          PlanModel.using(MODELS[job]),
           Effect.provide(modelLayer),
           Effect.provideService(PlanModel.AccessToken, { get: accessToken }),
           Effect.provide(FetchHttpClient.layer),
@@ -194,16 +196,17 @@ export const make = <R, RT = never>(options: {
         );
       });
 
-    const generate = (label: string, prompt: Prompt.RawInput) =>
+    const generate = (job: Job, prompt: Prompt.RawInput, label: string = job) =>
       withModel(
-        label,
+        job,
         LanguageModel.generateText({ prompt }).pipe(Effect.map((r) => r.text.trim())),
+        label,
       ).pipe(Effect.map(Option.filter((text) => text.length > 0)));
 
-    const generateObject = <A, I extends Record<string, any>>(label: string, schema: Schema.Codec<A, I>, prompt: string) =>
+    const generateObject = <A, I extends Record<string, any>>(job: Job, schema: Schema.Codec<A, I>, prompt: string) =>
       withModel(
-        label,
-        LanguageModel.generateObject({ objectName: label, schema, prompt }).pipe(Effect.map((r) => r.value as A)),
+        job,
+        LanguageModel.generateObject({ objectName: job, schema, prompt }).pipe(Effect.map((r) => r.value as A)),
       );
 
     // --- settings -------------------------------------------------------
@@ -439,7 +442,7 @@ export const make = <R, RT = never>(options: {
                 : undefined;
         if (!prompt) return;
         yield* tg.typing;
-        const result = yield* generate(`button:${query.data}`, prompt);
+        const result = yield* generate("button", prompt, `button:${query.data}`);
         if (Option.isSome(result)) yield* tg.send(result.value, { replyTo: query.message.message_id });
       });
 

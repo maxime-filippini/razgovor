@@ -33,8 +33,27 @@ export class AccessToken extends Context.Service<
   { readonly get: Effect.Effect<string, AiError.AiError> }
 >()("razgovor/AccessToken") {}
 
-/** The default model. Check `/v1/models` (tools/spike.ts) when it changes. */
-export const DEFAULT_MODEL = "gpt-6.3-astra";
+/**
+ * The default model, for the tools and as the layer's base. The bot picks a
+ * model and effort per job (apps/bot/src/models.ts). Check `/v1/models`
+ * (tools/spike.ts) when it changes.
+ */
+export const DEFAULT_MODEL = "gpt-6.2-sol";
+
+/** `reasoning.effort` values the Responses API takes. Sol rejects "none". */
+export type Effort = "none" | "minimal" | "low" | "medium" | "high" | "xhigh" | "max";
+
+export interface ModelChoice {
+  readonly model: string;
+  readonly effort: Effort;
+}
+
+/**
+ * Run a `LanguageModel` call on a given model and effort. Always set the
+ * effort explicitly: the defaults differ by model.
+ */
+export const using = (choice: ModelChoice) =>
+  OpenAiLanguageModel.withConfigOverride({ model: choice.model, reasoning: { effort: choice.effort } });
 
 const FORBIDDEN_FIELDS = [
   "background",
