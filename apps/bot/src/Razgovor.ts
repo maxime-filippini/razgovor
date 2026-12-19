@@ -13,7 +13,7 @@ import { Credentials, refresh, TokenError } from "@razgovor/chatgpt/oauth";
 import * as PlanModel from "@razgovor/chatgpt/PlanModel";
 import { Db, type LessonRow, type Message, type Word } from "@razgovor/db/Db";
 import { DEFAULT_LEVEL, parseLevel, type Level } from "@razgovor/domain/level";
-import { isPaused, mayInitiate, parseCommand, type Command } from "@razgovor/domain/pause";
+import { isPaused, mayInitiate, MENU, parseCommand, type Command } from "@razgovor/domain/pause";
 import { fold, gradeQuiz } from "@razgovor/domain/quiz";
 import { onInitiatedSent, onUserMessage, type InitiatedStatus } from "@razgovor/domain/replyLog";
 import { selectTargets, type Target } from "@razgovor/domain/targets";
@@ -513,6 +513,15 @@ ${note}`);
         }
       });
 
+    /** Keep Telegram's "/" menu in step with MENU; only calls Telegram when the list changed. */
+    const syncCommands = Effect.gen(function* () {
+      if (chatId === undefined) return;
+      const wanted = JSON.stringify(MENU);
+      if (Option.contains(yield* db.kv.get("telegram_commands"), wanted)) return;
+      yield* tg.call("setMyCommands", { commands: MENU, scope: { type: "chat", chat_id: chatId } });
+      yield* db.kv.set("telegram_commands", wanted);
+    }).pipe(Effect.catchCause((cause) => Effect.logError("setMyCommands failed", cause)));
+
     const handleButton = (query: Tg.CallbackQuery) =>
       Effect.gen(function* () {
         yield* tg.answerCallback(query.id);
@@ -567,6 +576,7 @@ ${note}`);
     const drainInbox: Effect.Effect<void, never, RT> = Effect.gen(function* () {
       if (draining) return;
       draining = true;
+      yield* syncCommands;
       while (true) {
         const [next] = yield* db.pendingUpdates;
         if (!next) return;
@@ -704,6 +714,7 @@ ${note}`);
     /** Hourly, from the Worker cron. Idempotent. */
     const tick = Effect.gen(function* () {
       yield* drainInbox;
+      yield* syncCommands;
       const now = Date.now();
       const p = localParts(now, timeZone);
       if (!Option.contains(yield* db.kv.get("planned_date"), p.date)) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_PAUSE_MS, isPaused, MAX_PAUSE_MS, mayInitiate, parseCommand, parseDuration } from "../src/pause.ts";
+import { DEFAULT_PAUSE_MS, isPaused, MAX_PAUSE_MS, mayInitiate, MENU, parseCommand, parseDuration } from "../src/pause.ts";
 
 const now = Date.UTC(2026, 11, 10, 12);
 
@@ -35,6 +35,15 @@ describe("pause rules", () => {
     expect(parseCommand("/ask is vjetra from vjetar?", now)).toEqual({ kind: "ask", question: "is vjetra from vjetar?" });
     expect(parseCommand("/aside why genitive", now)).toEqual({ kind: "ask", question: "why genitive" });
     expect(parseCommand("/aside", now)).toEqual({ kind: "invalid", command: "/ask" });
+  });
+
+  it("lists only commands the parser knows, in Telegram's format", () => {
+    for (const { command, description } of MENU) {
+      expect(command).toMatch(/^[a-z0-9_]{1,32}$/);
+      expect(description.length).toBeGreaterThanOrEqual(3);
+      expect(description.length).toBeLessThanOrEqual(256);
+      expect(parseCommand(`/${command} x`, now)?.kind).not.toBe("unknown");
+    }
     expect(parseCommand("/foo", now)).toEqual({ kind: "unknown", command: "/foo" });
     expect(parseCommand("Bok, kako si?", now)).toBeUndefined();
   });

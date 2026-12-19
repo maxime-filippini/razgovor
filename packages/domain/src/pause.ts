@@ -27,6 +27,19 @@ export const parseDuration = (input: string): number | undefined => {
   return ms > 0 ? ms : undefined;
 };
 
+/**
+ * The commands Telegram shows in its "/" menu (registered with setMyCommands).
+ * `/aside` (alias of `/ask`) and `/start` work but aren't listed.
+ */
+export const MENU: ReadonlyArray<{ readonly command: string; readonly description: string }> = [
+  { command: "ask", description: "Ask a question in English, outside the chat (reply to a message to ask about it)" },
+  { command: "save", description: "Save a word or phrase to your vocab, e.g. /save nema veze" },
+  { command: "level", description: "Show or set your level, e.g. /level B1" },
+  { command: "pause", description: "Pause messages the bot starts, e.g. /pause 2d" },
+  { command: "resume", description: "Resume after a pause" },
+  { command: "consent", description: "Let the bot start conversations on its own (/consent off to stop)" },
+];
+
 export type Command =
   | { readonly kind: "pause"; readonly until: number }
   | { readonly kind: "resume" }
