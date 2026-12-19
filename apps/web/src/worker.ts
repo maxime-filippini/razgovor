@@ -1,8 +1,9 @@
 /**
  * The web app's Worker, behind Cloudflare Access: serves the build and
  * answers `RazgovorApi` (`/api/*`) by calling the Bot Worker's RPC methods
- * over a service binding. It also checks the Access identity itself and
- * fails closed, so a misconfigured Access application never exposes the data.
+ * over a service binding. It also checks the Access identity itself (the
+ * signed Access JWT, see access.ts) and fails closed, so a misconfigured
+ * Access application never exposes the data.
  */
 import type * as cf from "@cloudflare/workers-types";
 import type { Lesson, LessonSummary, Mistakes, VocabWord } from "@razgovor/api/Api";
@@ -15,6 +16,7 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import { verifyAccessJwt } from "./access.ts";
 
 /** The Bot Worker's RPC methods (infra/src/Bot.ts). */
 interface Bot {
@@ -32,6 +34,10 @@ interface Env {
   readonly ASSETS: cf.Fetcher;
   readonly BOT: Bot;
   readonly ACCESS_EMAIL: string;
+  /** The Access application's audience tag; the JWT must be issued for it. */
+  readonly ACCESS_AUD?: string;
+  /** e.g. `myteam.cloudflareaccess.com`, which issues and signs the JWT. */
+  readonly ACCESS_TEAM_DOMAIN?: string;
   /** `dev.access` simulation under `alchemy dev`. */
   readonly ALCHEMY_DEV_ACCESS?: { identity?: { email?: string } };
 }
@@ -40,10 +46,21 @@ interface AccessContext {
   getIdentity(): Promise<{ email?: string } | undefined>;
 }
 
-const identityEmail = async (ctx: cf.ExecutionContext, env: Env) => {
+/** The email Access let in, or why there is none. */
+const identity = async (
+  request: Request,
+  ctx: cf.ExecutionContext,
+  env: Env,
+): Promise<{ email?: string | undefined; reason?: string | undefined }> => {
   const access = (ctx as cf.ExecutionContext & { access?: AccessContext }).access;
-  if (access) return (await access.getIdentity())?.email;
-  return env.ALCHEMY_DEV_ACCESS?.identity?.email;
+  if (access) {
+    const email = (await access.getIdentity().catch(() => undefined))?.email;
+    if (email) return { email };
+  }
+  if (env.ALCHEMY_DEV_ACCESS) return { email: env.ALCHEMY_DEV_ACCESS.identity?.email, reason: "no dev identity" };
+  if (!env.ACCESS_AUD || !env.ACCESS_TEAM_DOMAIN) return { reason: "no ACCESS_AUD or ACCESS_TEAM_DOMAIN" };
+  const verified = await verifyAccessJwt(request, { teamDomain: env.ACCESS_TEAM_DOMAIN, aud: env.ACCESS_AUD });
+  return verified.ok ? { email: verified.email } : { reason: verified.reason };
 };
 
 /** An RPC call; a rejected call is a defect (500). */
@@ -89,17 +106,12 @@ const makeHandler = (bot: Bot) => HttpRouter.toWebHandler(apiLayer(bot), { disab
 
 export default {
   async fetch(request: Request, env: Env, ctx: cf.ExecutionContext): Promise<Response> {
-    const email = await identityEmail(ctx, env).catch(() => undefined);
+    const { email, reason: noIdentity } = await identity(request, ctx, env);
     const allowed = env.ACCESS_EMAIL?.trim().toLowerCase();
     if (!email || !allowed || email.toLowerCase() !== allowed) {
       // Say which check failed, never the addresses, so a refusal can be told apart from Access's own.
-      const reason = !allowed ? "no ACCESS_EMAIL" : !email ? "no Access identity" : "email not allowed";
-      console.warn("razgovor: refused", {
-        reason,
-        ctxAccess: "access" in ctx,
-        jwtHeader: request.headers.has("cf-access-jwt-assertion"),
-        emailHeader: request.headers.has("cf-access-authenticated-user-email"),
-      });
+      const reason = !allowed ? "no ACCESS_EMAIL" : !email ? (noIdentity ?? "no Access identity") : "email not allowed";
+      console.warn(`razgovor: refused ${JSON.stringify({ reason, jwt: request.headers.has("cf-access-jwt-assertion") })}`);
       return new Response(`Forbidden (Razgovor: ${reason})`, { status: 403 });
     }
     if (new URL(request.url).pathname.startsWith("/api/")) {

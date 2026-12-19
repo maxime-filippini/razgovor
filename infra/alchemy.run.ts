@@ -22,12 +22,23 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const accessEmail = yield* Config.String("ACCESS_EMAIL");
     const bot = yield* Bot;
+    // Declared here (not inline on App) so the Worker can verify Access JWTs against its `aud`.
+    const access = yield* Cloudflare.Access.Application("AppAccess", {
+      type: "self_hosted",
+      name: "Razgovor",
+      policies: [{ decision: "allow", include: [{ email: accessEmail }] }],
+    });
     const app = yield* Cloudflare.Website.EffectUI("App", {
       rootDir: "../apps/web",
       main: "src/worker.ts",
-      env: { BOT: bot, ACCESS_EMAIL: Config.Redacted("ACCESS_EMAIL") },
+      env: {
+        BOT: bot,
+        ACCESS_EMAIL: Config.Redacted("ACCESS_EMAIL"),
+        ACCESS_AUD: access.aud,
+        ACCESS_TEAM_DOMAIN: Config.String("ACCESS_TEAM_DOMAIN"),
+      },
       assets: { runWorkerFirst: true },
-      access: { policies: [{ decision: "allow", include: [{ email: accessEmail }] }] },
+      access,
       dev: { access: { identity: { email: accessEmail } } },
     });
     return { botUrl: bot.url.as<string>(), appUrl: app.url.as<string>() };
