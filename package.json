@@ -30,9 +30,9 @@
     }
   },
   "scripts": {
-    "dev": "bun --cwd infra run dev",
-    "deploy": "bun --cwd infra run deploy",
-    "destroy": "bun --cwd infra run destroy",
+    "dev": "bun run --cwd infra dev",
+    "deploy": "bun run --cwd infra deploy",
+    "destroy": "bun run --cwd infra destroy",
     "typecheck": "bun run --filter '*' typecheck",
     "test": "vitest run",
     "login": "bun tools/login.ts",

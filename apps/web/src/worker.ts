@@ -91,7 +91,17 @@ export default {
   async fetch(request: Request, env: Env, ctx: cf.ExecutionContext): Promise<Response> {
     const email = await identityEmail(ctx, env).catch(() => undefined);
     const allowed = env.ACCESS_EMAIL?.trim().toLowerCase();
-    if (!email || !allowed || email.toLowerCase() !== allowed) return new Response("Forbidden", { status: 403 });
+    if (!email || !allowed || email.toLowerCase() !== allowed) {
+      // Say which check failed, never the addresses, so a refusal can be told apart from Access's own.
+      const reason = !allowed ? "no ACCESS_EMAIL" : !email ? "no Access identity" : "email not allowed";
+      console.warn("razgovor: refused", {
+        reason,
+        ctxAccess: "access" in ctx,
+        jwtHeader: request.headers.has("cf-access-jwt-assertion"),
+        emailHeader: request.headers.has("cf-access-authenticated-user-email"),
+      });
+      return new Response(`Forbidden (Razgovor: ${reason})`, { status: 403 });
+    }
     if (new URL(request.url).pathname.startsWith("/api/")) {
       api ??= makeHandler(env.BOT);
       return api(request);
