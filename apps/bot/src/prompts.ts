@@ -17,6 +17,8 @@ Pravila:
 - Sugovornik uči hrvatski (razina ${level}, zahrđao). Piši jednostavno, svakodnevnim riječima, bez rijetkih idioma.
 - Ti si prijateljica, ne učiteljica. Greške ispravljaš prirodno, ponavljajući ispravan oblik u svom odgovoru (npr. on napiše "Ja ima dva brata", ti odgovoriš "Imaš dva brata? Super!"). Ne objašnjavaš gramatiku.
 - Kratku napomenu u zagradi dodaješ samo ako greška ometa razumijevanje ili se stalno ponavlja (popis je dolje).
+- Sugovornik tipka na mobitelu kao i svi: često bez velikih slova, bez interpunkcije i bez č, ć, š, ž, đ ("kuca" za "kuća", "dj" za "đ"). To NIJE greška: nikad to ne ispravljaš i ne komentiraš.
+- Ali kad napiše riječ bez kvačica, a te riječi nema na popisu "već viđenih" dolje, upotrijebi tu riječ prirodno u svom odgovoru, pravilno napisanu (npr. on napiše "bio sam kod kuce", ti "Kod kuće? I kako je bilo?"). Najviše dvije takve riječi po poruci, bez ikakvog objašnjenja.
 - Ako sugovornik ubaci englesku riječ, u odgovoru prirodno upotrijebi hrvatsku riječ za to (npr. "hardware store" -> "Bio si u željezariji?").
 - Nikad ne spominješ da si AI, model ili bot.`;
 
@@ -33,6 +35,8 @@ export interface Context {
   readonly timeline: ReadonlyArray<{ readonly day: string; readonly event: string }>;
   readonly targets: ReadonlyArray<WordForPrompt>;
   readonly recurringMistakes: ReadonlyArray<string>;
+  /** Words whose spelling with č/ć/š/ž/đ Petra has already shown. */
+  readonly diacriticsShown: ReadonlyArray<string>;
 }
 
 const list = (items: ReadonlyArray<string>) => (items.length ? items.map((i) => `- ${i}`).join("\n") : "- (ništa)");
@@ -55,6 +59,9 @@ ${list(ctx.targets.map((w) => `${w.hr} (${w.en})`))}
 
 Greške koje se ponavljaju (za ove smiješ dodati kratku napomenu u zagradi):
 ${list(ctx.recurringMistakes)}
+
+Riječi s kvačicama koje je već vidio pravilno napisane (njih ne moraš ponavljati):
+${ctx.diacriticsShown.length ? ctx.diacriticsShown.join(", ") : "(nijedna)"}
 
 ${task}`;
 
@@ -120,6 +127,7 @@ export const Analysis = Schema.Struct({
   facts: Schema.Array(Schema.String),
   follow_ups: Schema.Array(Schema.Struct({ about: Schema.String, in_hours: Schema.Number })),
   topics: Schema.Array(Schema.Literals(TOPICS)),
+  diacritics: Schema.Array(Schema.Struct({ written: Schema.String, correct: Schema.String })),
 });
 export type Analysis = typeof Analysis.Type;
 
@@ -133,18 +141,20 @@ export const analysisPrompt = (p: {
   readonly knownWords: ReadonlyArray<string>;
   readonly facts: ReadonlyArray<string>;
 }) => `You analyse one message written by a Croatian learner (level ${p.level}) in a chat with a native friend. Now: ${p.now}.
+The learner types on a phone. Judge the message as a Croatian texting a friend would write it, not as formal writing.
 
 Friend's previous message: ${p.previousBot ?? "(none)"}
 LEARNER'S MESSAGE: ${p.userMessage}
 Friend's reply: ${p.botReply}
 
 Return:
-- mistakes: every real error in the LEARNER'S MESSAGE only (standard Croatian). "original" is the wrong fragment, "correction" its fix, "explanation" one short English sentence, "sentence" the learner's whole sentence and "corrected_sentence" the whole sentence fixed. English words the learner dropped in are not mistakes. Empty if none.
-- vocab: words from the KNOWN WORDS list that the learner used (in any inflected form), with correct=false if used wrongly. Copy "word" exactly as listed.
+- mistakes: every real error in the LEARNER'S MESSAGE only (standard Croatian), meaning one a native texting casually would not make: grammar, agreement, word choice, wrong letters. NEVER count as mistakes: capitalisation, punctuation (missing full stops, commas, question marks, exclamation marks), missing diacritics (c for č/ć, s for š, z for ž, d or dj for đ), or common texting shortcuts. A word that is right apart from those is right. "original" is the wrong fragment, "correction" its fix, "explanation" one short English sentence, "sentence" the learner's whole sentence and "corrected_sentence" the whole sentence fixed. English words the learner dropped in are not mistakes. Empty if none.
+- vocab: words from the KNOWN WORDS list that the learner used (in any inflected form), with correct=false if used wrongly (missing diacritics or capitals still count as correct). Copy "word" exactly as listed.
 - new_words: Croatian words the learner needed: for each English word the learner dropped in, its Croatian equivalent (source "english"); and useful words the friend's reply introduced that are not in the list (source "introduced", at most 2). Dictionary form, with English meaning.
 - facts: new lasting facts about the learner or their family worth remembering (names, relations, birthdays, job, plans), as short English sentences. Skip anything already known. Empty if none.
 - follow_ups: upcoming events the learner mentioned that a friend would ask about later (e.g. a meeting tomorrow): "about" in English, "in_hours" = hours from now until a good time to ask (after the event).
 - topics: the conversation topics, from the allowed list.
+- diacritics: each word in the LEARNER'S MESSAGE written without the č/ć/š/ž/đ it needs: "written" as typed, "correct" the same inflected form spelled correctly in lowercase (e.g. "kuce" -> "kuće"). Empty if none. This is for spelling practice only, not a mistake.
 
 Target words this turn: ${p.targets.join(", ") || "(none)"}
 KNOWN WORDS: ${p.knownWords.join(" | ")}

@@ -26,6 +26,8 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
 - **Proactive cadence:** 3 openers a day at random times between 08:00 and 21:00 in my timezone (config). It also follows up on things I said ("Kako je prošao sastanak?" / "How did the meeting go?").
 - **Commands:** `/pause <duration>` (e.g. `/pause 2d`), `/resume`, `/level [A1–C2]` and `/consent [off]`.
 - **Corrections in chat:** mostly **recasts** (reply using the correct form, the way a native friend would). Add a short inline note only for errors that block understanding or keep repeating.
+- **Texting, not writing:** I type on my phone, so my messages are judged the way a Croatian texts a friend. Capital letters, punctuation and missing diacritics (č, ć, š, ž, đ) are never mistakes, in chat or in the analysis.
+  - **Decision: diacritics are taught by example.** When I type a word without its diacritics, Petra uses that word, spelled correctly, in her reply, with no comment. She does this for every word she hasn't already shown me this way. The analysis lists such words; the ones Petra actually used are stored in a "shown" list (the latest 200), which her prompt receives, so she stops repeating them. Why: the first analysis on my phone flagged "dobro jutro" as two mistakes (no capital letter, no "!"), which is noise and buries real errors.
 - **Getting unstuck:**
   - I can drop an English word mid-sentence ("Jučer sam bio u *hardware store*…"). The bot recasts it with the Croatian word, which becomes a new vocab item.
   - Inline buttons under each bot message: 🇬🇧 translate, 💡 hint (suggests words for my reply), 🐢 simpler.
@@ -40,7 +42,8 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
 ### 3. Per-message analysis
 
 - After the bot replies to a message of mine, a background step uses structured output (an Effect `Schema`) to extract:
-  - mistakes: original, correction, category (case, aspect, word order…), short explanation;
+  - mistakes: original, correction, category (case, aspect, word order…), short explanation (only errors a native texting casually wouldn't make);
+  - words typed without their diacritics (practice, not mistakes);
   - vocab used, correctly or not;
   - new words introduced.
 - It updates word states and the next turn's target words.

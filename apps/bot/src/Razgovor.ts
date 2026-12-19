@@ -50,6 +50,9 @@ const BUTTONS: Tg.SendOptions["buttons"] = [
 const Quiz = Schema.fromJsonString(Schema.Struct({ wordId: Schema.Number, hr: Schema.String, en: Schema.String }));
 type Quiz = typeof Quiz.Type;
 const Topics = Schema.fromJsonString(Schema.Array(Schema.String));
+const WordList = Schema.fromJsonString(Schema.Array(Schema.String));
+/** Keep the "already shown" list short enough for the prompt. */
+const DIACRITICS_SHOWN_MAX = 200;
 const StoredCredentials = Schema.fromJsonString(Credentials);
 
 /** Read when the Durable Object is constructed, so Alchemy binds the values. */
@@ -231,6 +234,16 @@ export const make = <R, RT = never>(options: {
     };
 
     // --- conversation ---------------------------------------------------
+    /** Words whose č/ć/š/ž/đ spelling Petra has shown, newest last. Petra reuses the others. */
+    const diacriticsShown = Effect.map(db.kv.getJson("diacritics_shown", WordList), Option.getOrElse(() => []));
+    const markDiacriticsShown = (words: ReadonlyArray<string>) =>
+      Effect.gen(function* () {
+        if (words.length === 0) return;
+        const fresh = words.map((w) => w.toLocaleLowerCase("hr"));
+        const kept = (yield* diacriticsShown).filter((w) => !fresh.includes(w));
+        yield* db.kv.setJson("diacritics_shown", WordList, [...kept, ...fresh].slice(-DIACRITICS_SHOWN_MAX));
+      });
+
     const recurringMistakes = db.patterns.pipe(
       Effect.map((rows) => rows.filter((r) => r.state !== "solid" && r.mistakes >= 3).map((r) => r.category)),
     );
@@ -247,6 +260,7 @@ export const make = <R, RT = never>(options: {
             timeline: yield* db.timeline(addDays(today, -6), today),
             targets: targets.map((t) => ({ hr: t.word.hr, en: t.word.en })),
             recurringMistakes: yield* recurringMistakes,
+            diacriticsShown: yield* diacriticsShown,
           },
           task,
         );
@@ -321,6 +335,9 @@ export const make = <R, RT = never>(options: {
           yield* db.addFollowUp(f.about, clampToWindow(p.now + hours * HOUR, timeZone));
         }
         if (a.topics.length > 0) yield* db.kv.setJson("topics", Topics, a.topics);
+        // Petra's reply is written before this analysis, so it only counts as shown if she used the spelling.
+        const replyWords = new Set(p.reply.toLocaleLowerCase("hr").split(/[^\p{L}]+/u));
+        yield* markDiacriticsShown(a.diacritics.map((d) => d.correct).filter((w) => replyWords.has(w.toLocaleLowerCase("hr"))));
       });
 
     const summarize = Effect.gen(function* () {
