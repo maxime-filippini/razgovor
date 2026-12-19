@@ -41,6 +41,24 @@ describe("Db", () => {
       }),
     ));
 
+  it("deletes a mistake and takes it out of its pattern's count", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        const mistake = { messageId: 1, original: "a", correction: "b", explanation: "x", sentence: "a", correctedSentence: "b" };
+        yield* db.addMistake({ ...mistake, category: "spelling", createdAt: 1 });
+        yield* db.bumpPattern("spelling", 1);
+        yield* db.addMistake({ ...mistake, category: "case", createdAt: 2 });
+        yield* db.bumpPattern("case", 2);
+        const [newest, oldest] = yield* db.mistakes(0);
+        expect(yield* db.deleteMistake(oldest!.id)).toBe(true);
+        expect(yield* db.deleteMistake(oldest!.id)).toBe(false);
+        expect((yield* db.mistakes(0)).map((m) => m.id)).toEqual([newest!.id]);
+        const counts = Object.fromEntries((yield* db.patterns).map((p) => [p.category, p.mistakes]));
+        expect(counts).toEqual({ spelling: 0, case: 1 });
+      }),
+    ));
+
   it("stores message targets as JSON and returns the id", () =>
     run(
       Effect.gen(function* () {

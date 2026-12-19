@@ -308,6 +308,17 @@ export const make = Effect.gen(function* () {
     // --- mistakes, patterns, lessons
     addMistake: (m: typeof NewMistake.Type) => run(addMistake(m)),
     mistakes: (since: number, limit = 300) => run(mistakes({ since, limit })),
+    /** Delete one mistake and take it back out of its pattern's count. False when there is no such id. */
+    deleteMistake: (id: number) =>
+      Effect.gen(function* () {
+        const rows = yield* sql<{ category: string }>`SELECT category FROM mistakes WHERE id = ${id}`;
+        const row = rows[0];
+        if (!row) return false;
+        yield* sql`UPDATE patterns SET mistakes = max(mistakes - 1, 0) WHERE category = ${row.category}`;
+        yield* sql`DELETE FROM mistakes WHERE id = ${id}`;
+        return true;
+        // No sql.withTransaction: Durable Object SQLite rejects BEGIN; the DO commits a request's writes together.
+      }).pipe(Effect.orDie),
     bumpPattern: (category: string, at: number) =>
       exec(sql`INSERT INTO patterns (category, state, mistakes, updated_at) VALUES (${category}, 'shaky', 1, ${at})
         ON CONFLICT(category) DO UPDATE SET mistakes = mistakes + 1, state = 'shaky', updated_at = excluded.updated_at`),

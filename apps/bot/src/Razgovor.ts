@@ -728,6 +728,7 @@ export const make = <R, RT = never>(options: {
           yield* db.kv.delete("model_blocked_until");
           return { ok: true } as const;
         }),
+      deleteMistake: (id: number) => db.deleteMistake(id).pipe(Effect.map((deleted) => ({ ok: deleted }))),
       setConsent: (on: boolean) => setConsent(on).pipe(Effect.as({ ok: true } as const)),
       setLevel: (value: string) =>
         Effect.gen(function* () {

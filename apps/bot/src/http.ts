@@ -111,6 +111,23 @@ export const routes = (c: HttpConfig) => {
       "/admin/level",
       admin(Effect.flatMap(body, (b) => RazgovorClient.use((r) => r.setLevel(b))).pipe(Effect.flatMap((r) => json(r, r.ok ? 200 : 400)))),
     ),
+    HttpRouter.add(
+      "GET",
+      "/admin/mistakes",
+      admin(RazgovorClient.use((r) => r.mistakes()).pipe(Effect.flatMap((m) => json(m)))),
+    ),
+    HttpRouter.add(
+      "DELETE",
+      "/admin/mistakes/:id",
+      admin(
+        Effect.gen(function* () {
+          const id = Number((yield* HttpRouter.params).id);
+          if (!Number.isSafeInteger(id) || id <= 0) return yield* json({ ok: false, error: "bad id" }, 400);
+          const result = yield* RazgovorClient.use((r) => r.deleteMistake(id));
+          return yield* json(result, result.ok ? 200 : 404);
+        }),
+      ),
+    ),
     HttpRouter.add("POST", "/admin/tick", admin(RazgovorClient.use((r) => r.tick()).pipe(Effect.andThen(json({ ok: true }))))),
     HttpRouter.add("POST", "/admin/opener", admin(RazgovorClient.use((r) => r.openerNow()).pipe(Effect.andThen(json({ ok: true }))))),
     HttpRouter.add(
