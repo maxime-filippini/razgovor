@@ -1,5 +1,6 @@
 /** The web app's data: one service over the typed `RazgovorApi` client, and the queries. */
 import {
+  Aside,
   Lesson,
   LessonSummary,
   Mistakes,
@@ -34,6 +35,7 @@ export class Api extends Context.Service<
     lesson(id: string): Effect.Effect<LessonType, ApiError>;
     submit(id: string, answers: ReadonlyArray<string>): Effect.Effect<LessonType, ApiError>;
     readonly vocab: Effect.Effect<ReadonlyArray<VocabWord>, ApiError>;
+    readonly asides: Effect.Effect<ReadonlyArray<Aside>, ApiError>;
   }
 >()("razgovor/Api") {
   static readonly layerHttp = Layer.effect(
@@ -48,6 +50,7 @@ export class Api extends Context.Service<
         lesson: (id) => call(data.lesson({ params: { id } })),
         submit: (id, answers) => call(data.submitLesson({ params: { id }, payload: { answers } })),
         vocab: call(data.vocab()),
+        asides: call(data.asides()),
       });
     }),
   );
@@ -86,4 +89,12 @@ export class GetVocab extends Query.Service<GetVocab>()("razgovor/GetVocab", {
   staleTime: "1 minute",
 }) {
   static readonly layer = this.toLayer(Effect.map(Api, (api: Api["Service"]) => () => api.vocab));
+}
+
+export class ListAsides extends Query.Service<ListAsides>()("razgovor/ListAsides", {
+  success: Schema.Array(Aside),
+  error: ApiError,
+  staleTime: "1 minute",
+}) {
+  static readonly layer = this.toLayer(Effect.map(Api, (api: Api["Service"]) => () => api.asides));
 }

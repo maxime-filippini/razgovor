@@ -32,6 +32,9 @@ describe("pause rules", () => {
     expect(parseCommand("/save ovakvo vrijeme", now)).toEqual({ kind: "save", phrase: "ovakvo vrijeme" });
     expect(parseCommand("/save „ovakvo vrijeme”!", now)).toEqual({ kind: "save", phrase: "ovakvo vrijeme" });
     expect(parseCommand("/save", now)).toEqual({ kind: "invalid", command: "/save" });
+    expect(parseCommand("/ask is vjetra from vjetar?", now)).toEqual({ kind: "ask", question: "is vjetra from vjetar?" });
+    expect(parseCommand("/aside why genitive", now)).toEqual({ kind: "ask", question: "why genitive" });
+    expect(parseCommand("/aside", now)).toEqual({ kind: "invalid", command: "/ask" });
     expect(parseCommand("/foo", now)).toEqual({ kind: "unknown", command: "/foo" });
     expect(parseCommand("Bok, kako si?", now)).toBeUndefined();
   });

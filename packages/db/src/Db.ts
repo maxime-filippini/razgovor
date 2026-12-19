@@ -6,7 +6,7 @@
  * The client must map names: camelCase in TypeScript, snake_case in SQL
  * (`transforms` below). The schema is in `migrations/`.
  */
-import { Exercise, Grade, Mistake, Pattern, Sentence, WordState } from "@razgovor/api/Api";
+import { Aside, Exercise, Grade, Mistake, Pattern, Sentence, WordState } from "@razgovor/api/Api";
 import type { LogUpdate } from "@razgovor/domain/replyLog";
 import { wordKind, type WordKind, type WordProgress } from "@razgovor/domain/words";
 import * as Context from "effect/Context";
@@ -224,6 +224,15 @@ export const make = Effect.gen(function* () {
     Request: LessonRow.mapFields(({ id, answers, grades, score, submittedAt }) => ({ id, answers, grades, score, submittedAt })),
     execute: ({ id, ...graded }) => sql`UPDATE lessons SET ${sql.update(graded)} WHERE id = ${id}`,
   });
+  const addAside = SqlSchema.void({
+    Request: Aside.mapFields(({ question, answer, context, createdAt }) => ({ question, answer, context, createdAt })),
+    execute: (a) => sql`INSERT INTO asides ${sql.insert(a)}`,
+  });
+  const asides = SqlSchema.findAll({
+    Request: Schema.Number,
+    Result: Aside,
+    execute: (limit) => sql`SELECT * FROM asides ORDER BY id DESC LIMIT ${limit}`,
+  });
   const count = SqlSchema.findOne({
     Request: Schema.Literals(["words", "messages", "mistakes"]),
     Result: Count,
@@ -352,6 +361,8 @@ export const make = Effect.gen(function* () {
     lessons: run(lessons(undefined)),
     lesson: (id: string) => run(lesson(id)),
     saveGrades: (g: Pick<LessonRow, "id" | "answers" | "grades" | "score" | "submittedAt">) => run(saveGrades(g)),
+    addAside: (a: Omit<Aside, "id">) => run(addAside(a)),
+    asides: (limit = 200) => run(asides(limit)),
     count: (table: "words" | "messages" | "mistakes") => run(count(table)).pipe(Effect.map((r) => r.n)),
   };
 });

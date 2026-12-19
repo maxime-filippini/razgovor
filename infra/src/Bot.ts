@@ -56,6 +56,7 @@ export default class Bot extends Cloudflare.Worker<Bot>()(
       lesson: (id: string) => object().lesson(id),
       submitLesson: (id: string, answers: ReadonlyArray<string>) => object().submitLesson(id, answers),
       vocab: () => object().vocab(),
+      asides: () => object().asides(),
     };
   }).pipe(Effect.provide(Cloudflare.Workers.CronEventSourceLive)),
 ) {}

@@ -78,6 +78,15 @@ export const VocabWord = Schema.Struct({
 });
 export type VocabWord = typeof VocabWord.Type;
 
+export const Aside = Schema.Struct({
+  id: Schema.Number,
+  question: Schema.String,
+  answer: Schema.String,
+  context: Schema.NullOr(Schema.String),
+  createdAt: Schema.Number,
+});
+export type Aside = typeof Aside.Type;
+
 export const Answers = Schema.Struct({ answers: Schema.Array(Schema.String.check(Schema.isMaxLength(500))) });
 
 export class LessonNotFound extends Schema.TaggedError<LessonNotFound>()(
@@ -107,6 +116,7 @@ export class DataGroup extends HttpApiGroup.make("data")
     }),
   )
   .add(HttpApiEndpoint.get("vocab", "/vocab", { success: Schema.Array(VocabWord) }))
+  .add(HttpApiEndpoint.get("asides", "/asides", { success: Schema.Array(Aside) }))
   .prefix("/api") {}
 
 export class RazgovorApi extends HttpApi.make("RazgovorApi").add(DataGroup) {}

@@ -8,7 +8,7 @@
  * handler processes them one at a time, so a slow model call never makes
  * Telegram retry.
  */
-import type { Lesson, LessonSummary, Mistakes, VocabWord } from "@razgovor/api/Api";
+import type { Aside, Lesson, LessonSummary, Mistakes, VocabWord } from "@razgovor/api/Api";
 import { Credentials, refresh, TokenError } from "@razgovor/chatgpt/oauth";
 import * as PlanModel from "@razgovor/chatgpt/PlanModel";
 import { Db, type LessonRow, type Message, type Word } from "@razgovor/db/Db";
@@ -401,7 +401,37 @@ export const make = <R, RT = never>(options: {
         yield* summarize;
       });
 
-    const USAGE = "/save <riječ ili izraz>, /pause <trajanje>, /resume, /level [A1-C2], /consent [off]";
+    const USAGE = "/save <riječ ili izraz>, /ask <question>, /pause <trajanje>, /resume, /level [A1-C2], /consent [off]";
+
+    /** The last 💡/🇬🇧/🐢 output: an /ask soon after is probably about it. */
+    const LastHelper = Schema.fromJsonString(Schema.Struct({ text: Schema.String, at: Schema.Number }));
+    const HELPER_FRESH_MS = 30 * 60_000;
+
+    const ask = (question: string, repliedTo: string | undefined) =>
+      Effect.gen(function* () {
+        yield* tg.typing;
+        const now = Date.now();
+        const helper = (yield* db.kv.getJson("last_helper", LastHelper)).pipe(
+          Option.filter((h) => now - h.at < HELPER_FRESH_MS),
+          Option.map((h) => h.text),
+        );
+        const about = repliedTo ?? Option.getOrNull(helper);
+        const recent = (yield* db.recentMessages(6)).map((m) => `${m.role === "user" ? "Learner" : "Friend"}: ${m.text}`).join("\n");
+        const result = yield* generateObject(
+          "aside",
+          P.AsideAnswer,
+          P.asidePrompt({ question, about, recent, level: yield* level }),
+        );
+        if (Option.isNone(result)) {
+          yield* tg.send("Couldn't reach the model right now. Try again later.");
+          return;
+        }
+        const { answer, entries } = result.value;
+        for (const e of entries.slice(0, 2)) yield* db.saveWord({ hr: e.hr, en: e.en, note: e.note, kind: e.kind, createdAt: now });
+        yield* db.addAside({ question, answer, context: about, createdAt: now });
+        const saved = entries.slice(0, 2).map((e) => `📌 ${e.hr} — ${e.en}`);
+        yield* tg.send([`💬 ${answer}`, ...(saved.length ? ["", ...saved] : [])].join("\n"));
+      });
 
     /** The message the phrase came from: the latest of Petra's recent messages that contains it, else her last one. */
     const phraseContext = (phrase: string) =>
@@ -430,7 +460,7 @@ export const make = <R, RT = never>(options: {
 ${note}`);
       });
 
-    const handleCommand = (command: Command, rawText: string) =>
+    const handleCommand = (command: Command, rawText: string, repliedTo: string | undefined) =>
       Effect.gen(function* () {
         switch (command.kind) {
           case "pause":
@@ -455,13 +485,17 @@ ${note}`);
             return;
           case "save":
             return yield* savePhrase(command.phrase);
+          case "ask":
+            return yield* ask(command.question, repliedTo);
           case "invalid":
             yield* tg.send(
               command.command === "/level"
                 ? "Npr. /level B1 (A1, A2, B1, B2, C1, C2)"
                 : command.command === "/save"
                   ? "Npr. /save ovakvo vrijeme"
-                  : "Npr. /pause 2d, /pause 3h, /pause 30m",
+                  : command.command === "/ask"
+                    ? "E.g. /ask is vjetra from vjetar? (reply to a message to ask about it)"
+                    : "Npr. /pause 2d, /pause 3h, /pause 30m",
             );
             return;
           case "unknown":
@@ -496,7 +530,9 @@ ${note}`);
         if (!prompt) return;
         yield* tg.typing;
         const result = yield* generate("button", prompt, `button:${query.data}`);
-        if (Option.isSome(result)) yield* tg.send(result.value, { replyTo: query.message.message_id });
+        if (Option.isNone(result)) return;
+        yield* tg.send(result.value, { replyTo: query.message.message_id });
+        yield* db.kv.setJson("last_helper", LastHelper, { text: result.value, at: Date.now() });
       });
 
     const handleUpdate = (update: Tg.Update) =>
@@ -521,7 +557,7 @@ ${note}`);
           return;
         }
         const command = parseCommand(message.text, Date.now());
-        if (command) return yield* handleCommand(command, message.text);
+        if (command) return yield* handleCommand(command, message.text, message.reply_to_message?.text);
         yield* handleText(message, message.text);
       });
 
@@ -832,6 +868,7 @@ ${note}`);
             })),
           ),
         ),
+      asides: (): Effect.Effect<ReadonlyArray<Aside>> => db.asides(),
     };
   });
 

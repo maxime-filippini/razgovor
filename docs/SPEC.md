@@ -24,13 +24,17 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
   - a **facts list** about me, extracted automatically (e.g. "svekrva = Marija, birthday in May");
   - the **character's own timeline**: a few life events generated each week so the character has news of their own.
 - **Proactive cadence:** 3 openers a day at random times between 08:00 and 21:00 in my timezone (config). It also follows up on things I said ("Kako je prošao sastanak?" / "How did the meeting go?").
-- **Commands:** `/pause <duration>` (e.g. `/pause 2d`), `/resume`, `/level [A1–C2]`, `/consent [off]` and `/save <word or phrase>`.
+- **Commands:** `/pause <duration>` (e.g. `/pause 2d`), `/resume`, `/level [A1–C2]`, `/consent [off]`, `/save <word or phrase>` and `/ask <question>` (alias `/aside`).
 - **Corrections in chat:** mostly **recasts** (reply using the correct form, the way a native friend would). Add a short inline note only for errors that block understanding or keep repeating.
 - **Texting, not writing:** I type on my phone, so my messages are judged the way a Croatian texts a friend. Capital letters, punctuation and missing diacritics (č, ć, š, ž, đ) are never mistakes, in chat or in the analysis.
   - **Decision: diacritics are taught by example.** When I type a word without its diacritics, Petra uses that word, spelled correctly, in her reply, with no comment. She does this for every word she hasn't already shown me this way. The analysis lists such words; the ones Petra actually used are stored in a "shown" list (the latest 200), which her prompt receives, so she stops repeating them. Why: the first analysis on my phone flagged "dobro jutro" as two mistakes (no capital letter, no "!"), which is noise and buries real errors.
 - **Getting unstuck:**
   - I can drop an English word mid-sentence ("Jučer sam bio u *hardware store*…"). The bot recasts it with the Croatian word, which becomes a new vocab item.
   - Inline buttons under each bot message: 🇬🇧 translate, 💡 hint (suggests words for my reply), 🐢 simpler.
+- **Asides:** `/ask <question in English>` steps out of the conversation, e.g. "/ask is vjetra from vjetar?". A tutor (not Petra) answers in English, briefly. The question is about the message I replied to, or else the last 💡/🇬🇧/🐢 output from the past 30 minutes. The last few chat messages are given as context too.
+  - Asides stay out of the conversation: they are not chat messages, so Petra never sees them and the analysis never reads them.
+  - The word or phrase the question is about (0–2) is saved to the vocab with a note, as with `/save`, and listed under the answer.
+  - Every question and answer is logged and shown on the **Asides** page.
 
 ### 2. Vocabulary loop
 
@@ -64,7 +68,7 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
 
 ### 5. Web app
 
-Four views: **Mistakes**, **Lessons**, **Vocab** and **Phrases**. Nothing else in v1.
+Five views: **Mistakes**, **Lessons**, **Vocab**, **Phrases** and **Asides**. Nothing else in v1.
 
 ### 6. Reply logging (data for the future accountability app)
 

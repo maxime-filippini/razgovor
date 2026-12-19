@@ -196,6 +196,40 @@ Return:
   - one more example in simple Croatian with its English translation.`;
 
 // ---------------------------------------------------------------------------
+// /ask: a question outside the conversation
+// ---------------------------------------------------------------------------
+
+export const AsideAnswer = Schema.Struct({
+  answer: Schema.String,
+  entries: Schema.Array(SavedPhrase),
+});
+
+export const asidePrompt = (p: {
+  readonly question: string;
+  readonly about: string | null;
+  readonly recent: string;
+  readonly level: Level;
+}) =>
+  `You are a Croatian tutor. A learner (level ${p.level}) who is chatting in Croatian with a friend steps aside to ask you a question in English. Answer it.
+
+Their question: ${p.question}
+
+What they are most likely asking about:
+${p.about ?? "(nothing specific)"}
+
+The latest messages of their chat (for context only):
+${p.recent || "(none)"}
+
+Return:
+- answer: in English, plain text for a chat message (no markdown, no headings), at most 120 words. Answer exactly what was asked, correctly: e.g. the nominative or infinitive of a form, its gender, which case it is in and why, how the form is built. Give one short Croatian example when it helps. Croatian words with correct diacritics.
+- entries: the Croatian word(s) or phrase(s) the question is about, to save to their vocab (0 to 2), in the same format as when they save one themselves:
+  - kind: "word" for one word (a reflexive verb with "se" counts as one), "phrase" for an expression, idiom or set phrase;
+  - hr: the general form (dictionary form for a word; for a phrase, the same words in their quoted form);
+  - en: short English meaning;
+  - note: plain text, 2 to 4 short lines in English: gender and key forms, and anything from your answer worth remembering.
+  Empty if the question is not about a particular word or phrase.`;
+
+// ---------------------------------------------------------------------------
 // Character timeline
 // ---------------------------------------------------------------------------
 

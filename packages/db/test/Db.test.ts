@@ -111,6 +111,19 @@ describe("Db", () => {
       }),
     ));
 
+  it("logs asides, newest first", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        yield* db.addAside({ question: "vjetra?", answer: "vjetar, gen. vjetra", context: "ima vjetra", createdAt: 1 });
+        yield* db.addAside({ question: "kod mene?", answer: "where I am", context: null, createdAt: 2 });
+        expect((yield* db.asides()).map((a) => [a.question, a.context])).toEqual([
+          ["kod mene?", null],
+          ["vjetra?", "ima vjetra"],
+        ]);
+      }),
+    ));
+
   it("stores message targets as JSON and returns the id", () =>
     run(
       Effect.gen(function* () {

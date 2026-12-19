@@ -116,6 +116,7 @@ export const routes = (c: HttpConfig) => {
       "/admin/mistakes",
       admin(RazgovorClient.use((r) => r.mistakes()).pipe(Effect.flatMap((m) => json(m)))),
     ),
+    HttpRouter.add("GET", "/admin/asides", admin(RazgovorClient.use((r) => r.asides()).pipe(Effect.flatMap((a) => json(a))))),
     HttpRouter.add("GET", "/admin/vocab", admin(RazgovorClient.use((r) => r.vocab()).pipe(Effect.flatMap((v) => json(v))))),
     HttpRouter.add(
       "DELETE",

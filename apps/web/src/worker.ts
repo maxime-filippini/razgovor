@@ -6,7 +6,7 @@
  * Access application never exposes the data.
  */
 import type * as cf from "@cloudflare/workers-types";
-import type { Lesson, LessonSummary, Mistakes, VocabWord } from "@razgovor/api/Api";
+import type { Aside, Lesson, LessonSummary, Mistakes, VocabWord } from "@razgovor/api/Api";
 import { LessonNotFound, ModelUnavailable, RazgovorApi } from "@razgovor/api/Api";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -28,6 +28,7 @@ interface Bot {
     answers: ReadonlyArray<string>,
   ): Promise<{ _tag: "Graded"; lesson: Lesson } | { _tag: "NotFound" } | { _tag: "ModelUnavailable" }>;
   vocab(): Promise<ReadonlyArray<VocabWord>>;
+  asides(): Promise<ReadonlyArray<Aside>>;
 }
 
 interface Env {
@@ -92,7 +93,8 @@ const apiLayer = (bot: Bot) =>
               }),
             ),
           )
-          .handle("vocab", () => rpc(() => bot.vocab())),
+          .handle("vocab", () => rpc(() => bot.vocab()))
+          .handle("asides", () => rpc(() => bot.asides())),
       ),
     ),
     // HttpApiBuilder serves no files here; it only needs these services to exist.

@@ -37,3 +37,8 @@ ol.exercises li { margin: 14px 0; } ol.exercises label { display: flex; flex-dir
 button[type="submit"] { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0; background: var(--accent); color: white; cursor: pointer; }
 button[disabled] { opacity: .6; }
 .score { font-weight: 600; }
+ul.asides { list-style: none; padding: 0; }
+.asides li { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.asides .question { font-weight: 600; margin: 4px 0; }
+.asides .context { color: var(--muted); white-space: pre-line; margin: 4px 0; padding-left: 10px; border-left: 2px solid var(--line); font-size: .9rem; }
+.asides .answer { white-space: pre-line; margin: 4px 0; }

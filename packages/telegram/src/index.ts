@@ -14,7 +14,7 @@ export const Message = Schema.Struct({
   date: Schema.Number,
   chat: Chat,
   text: Schema.optional(Schema.String),
-  reply_to_message: Schema.optional(Schema.Struct({ message_id: Schema.Number })),
+  reply_to_message: Schema.optional(Schema.Struct({ message_id: Schema.Number, text: Schema.optional(Schema.String) })),
 });
 export type Message = typeof Message.Type;
 
