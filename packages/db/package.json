@@ -1,0 +1,24 @@
+{
+  "name": "@razgovor/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./migrations/*": "./migrations/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@razgovor/domain": "workspace:*",
+    "effect": "catalog:",
+    "@razgovor/api": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/sql-sqlite-node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

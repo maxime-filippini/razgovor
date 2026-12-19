@@ -1,0 +1,30 @@
+{
+  "name": "@razgovor/infra",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "alchemy dev --env-file ../.env",
+    "deploy": "alchemy deploy --env-file ../.env",
+    "destroy": "alchemy destroy --env-file ../.env",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@alchemy.run/cloudflare": "catalog:",
+    "@alchemy.run/frontend-frameworks": "catalog:",
+    "@effect/sql-sqlite-do": "catalog:",
+    "@razgovor/bot": "workspace:*",
+    "@razgovor/db": "workspace:*",
+    "@razgovor/web": "workspace:*",
+    "alchemy": "catalog:",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/platform-bun": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "ws": "catalog:"
+  }
+}

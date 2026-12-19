@@ -3,32 +3,46 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "alchemy dev",
-    "deploy": "alchemy deploy",
-    "destroy": "alchemy destroy",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
-    "test": "vitest run",
-    "login": "bun scripts/login.ts",
-    "spike": "bun scripts/spike.ts",
-    "push-tokens": "bun scripts/push-tokens.ts"
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "infra",
+      "tools"
+    ],
+    "catalog": {
+      "@alchemy.run/cloudflare": "2.0.0-beta.88",
+      "@alchemy.run/frontend-frameworks": "2.0.0-beta.88",
+      "@cloudflare/workers-types": "5.20261217.1",
+      "@effect/ai-openai": "4.2.1",
+      "@effect/platform-bun": "4.2.1",
+      "@effect/platform-node": "4.2.1",
+      "@effect/sql-sqlite-do": "4.2.1",
+      "@effect/sql-sqlite-node": "4.2.1",
+      "@types/bun": "1.4.3",
+      "alchemy": "2.0.0-beta.88",
+      "effect": "4.2.1",
+      "typescript": "6.0.3",
+      "vite": "8.4.4",
+      "vitest": "5.1.2",
+      "ws": "8.21.0",
+      "@types/node": "24.19.5"
+    }
   },
-  "dependencies": {
-    "@effect/ai-openai": "4.2.1",
-    "effect": "4.2.1"
+  "scripts": {
+    "dev": "bun --cwd infra run dev",
+    "deploy": "bun --cwd infra run deploy",
+    "destroy": "bun --cwd infra run destroy",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "vitest run",
+    "login": "bun tools/login.ts",
+    "spike": "bun tools/spike.ts",
+    "push-tokens": "bun tools/push-tokens.ts",
+    "fake-telegram": "bun tools/fake-telegram.ts"
   },
   "devDependencies": {
-    "@alchemy.run/cloudflare": "2.0.0-beta.88",
-    "@alchemy.run/frontend-frameworks": "2.0.0-beta.88",
-    "@cloudflare/workers-types": "5.20261217.1",
-    "@effect/platform-bun": "4.2.1",
-    "@effect/platform-node": "4.2.1",
-    "@effect/vitest": "4.2.1",
-    "@types/bun": "1.4.3",
-    "alchemy": "2.0.0-beta.88",
-    "typescript": "6.0.3",
-    "vite": "8.4.4",
-    "vitest": "5.1.2",
-    "ws": "8.21.0"
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

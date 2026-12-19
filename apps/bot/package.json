@@ -1,0 +1,27 @@
+{
+  "name": "@razgovor/bot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./seed/*": "./seed/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@razgovor/api": "workspace:*",
+    "@razgovor/chatgpt": "workspace:*",
+    "@razgovor/db": "workspace:*",
+    "@razgovor/domain": "workspace:*",
+    "@razgovor/telegram": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/sql-sqlite-node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

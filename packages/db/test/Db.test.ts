@@ -1,0 +1,108 @@
+import * as SqliteClient from "@effect/sql-sqlite-node/SqliteClient";
+import { applyUse, freshProgress } from "@razgovor/domain/words";
+import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+import * as SqlClient from "effect/sql/SqlClient";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { Db, transforms } from "../src/Db.ts";
+
+const migration = readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8");
+
+const TestDb = Layer.effect(
+  Db,
+  Effect.gen(function* () {
+    const sql = yield* SqlClient.SqlClient;
+    for (const statement of migration.split(/;\s*$/m).map((s) => s.trim()).filter(Boolean)) {
+      yield* sql.unsafe(statement);
+    }
+    return yield* Db.make;
+  }),
+).pipe(Layer.provide(SqliteClient.layer({ filename: ":memory:", ...transforms })));
+
+const run = <A, E>(effect: Effect.Effect<A, E, Db>) => Effect.runPromise(effect.pipe(Effect.provide(TestDb)));
+
+describe("Db", () => {
+  it("round-trips words through the row schema", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        yield* db.addWord({ hr: " kuća ", en: "house", topic: "home", source: "seed", createdAt: 1 });
+        yield* db.addWord({ hr: "kuća", en: "duplicate", topic: null, source: "seed", createdAt: 2 });
+        const [word] = yield* db.words;
+        expect(word).toMatchObject({ hr: "kuća", en: "house", state: "new", dueAt: null, usedCount: 0 });
+        const next = applyUse({ ...freshProgress }, true, 1000);
+        yield* db.saveProgress(word!.id, next);
+        yield* db.markTargeted([word!.id], 2000);
+        const saved = Option.getOrThrow(yield* db.wordByHr("KUĆA"));
+        expect(saved).toMatchObject({ state: next.state, usedCount: 1, lastTargetedAt: 2000 });
+      }),
+    ));
+
+  it("stores message targets as JSON and returns the id", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        const a = yield* db.addMessage({ role: "user", text: "Bok", telegramId: 10, kind: "chat", createdAt: 1 });
+        const b = yield* db.addMessage({ role: "bot", text: "Bok!", telegramId: 11, kind: "chat", targets: [3, 4], createdAt: 2 });
+        expect(b).toBe(a + 1);
+        const messages = yield* db.recentMessages(10);
+        expect(messages.map((m) => m.targets)).toEqual([null, [3, 4]]);
+        expect(Option.getOrThrow(yield* db.lastBotMessageBefore(b + 1)).text).toBe("Bok!");
+      }),
+    ));
+
+  it("applies reply-log updates without clearing earlier answers", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        yield* db.addInitiated({ id: "d#0", kind: "opener", telegramId: 5, sentAt: 100, status: "pending" });
+        yield* db.applyLogUpdate({ id: "d#0", status: "answered", answeredAt: 400, latencyMs: 300, answerMessageId: 6 });
+        yield* db.applyLogUpdate({ id: "d#0", status: "answered" });
+        expect(Option.getOrThrow(yield* db.initiatedById("d#0"))).toMatchObject({
+          status: "answered",
+          answeredAt: 400,
+          latencyMs: 300,
+          answerMessageId: 6,
+        });
+      }),
+    ));
+
+  it("decodes lesson JSON columns and saves grades", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        yield* db.addLesson({
+          id: "w-case",
+          week: "2026-12-14",
+          category: "case",
+          title: "Lokativ",
+          explanation: "…",
+          sentences: [{ original: "u Zagreb", corrected: "u Zagrebu" }],
+          exercises: [{ kind: "cloze", prompt: "u ___", answer: "Zagrebu" }],
+          createdAt: 1,
+        });
+        yield* db.saveGrades({ id: "w-case", answers: ["Zagrebu"], grades: [{ correct: true, feedback: "" }], score: 1, submittedAt: 2 });
+        const lesson = Option.getOrThrow(yield* db.lesson("w-case"));
+        expect(lesson.exercises[0]!.answer).toBe("Zagrebu");
+        expect(lesson.grades).toEqual([{ correct: true, feedback: "" }]);
+        expect(lesson.score).toBe(1);
+      }),
+    ));
+
+  it("keeps settings in kv, with JSON values checked by a schema", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        const Topics = Schema.fromJsonString(Schema.Array(Schema.String));
+        yield* db.kv.setJson("topics", Topics, ["food"]);
+        expect(yield* db.kv.getJson("topics", Topics)).toEqual(Option.some(["food"]));
+        yield* db.kv.set("topics", "not json");
+        expect(yield* db.kv.getJson("topics", Topics)).toEqual(Option.none());
+        yield* db.kv.delete("topics");
+        expect(yield* db.kv.get("topics")).toEqual(Option.none());
+      }),
+    ));
+});
