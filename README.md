@@ -10,5 +10,5 @@ Run from the repo root (Bun workspace):
 
 - `bun install`
 - `bun run typecheck` and `bun run test`
-- `bun run dev` runs both Workers locally with `alchemy dev`; `bun run deploy` deploys. Both read `.env` (see `.env.example`).
+- `bun run dev` runs both Workers locally with `alchemy dev`; `bun run deploy` deploys to the `prod` stage. Both read `.env` (see `.env.example`) and use the Alchemy profile `razgovor`, which holds this project's own Cloudflare API token (Workers plus Access: Apps and Policies Edit, Organizations Read). Create it once with `bunx alchemy profile create razgovor` and `bunx alchemy profile edit --profile razgovor --add Cloudflare`.
 - `bun run login`, then `bun run push-tokens <bot-url>`, hands ChatGPT tokens to the bot.
