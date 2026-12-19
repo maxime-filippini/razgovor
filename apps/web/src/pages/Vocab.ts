@@ -61,7 +61,7 @@ export const VocabPageNoDeps = Html.component({
               shown.map((w) =>
                 h.tr.key(String(w.id)).children(
                   h.td.class("hr").children(w.hr),
-                  h.td(w.en),
+                  h.td(w.en, w.note ? h.div.class("note").children(w.note) : null),
                   h.td(h.span.class("tag", `state-${w.state}`).children(w.state)),
                   h.td(w.misusedCount > 0 ? `${w.usedCount} (✗${w.misusedCount})` : String(w.usedCount)),
                   h.td.class("muted").children(due(w.dueAt)),

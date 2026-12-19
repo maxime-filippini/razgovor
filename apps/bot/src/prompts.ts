@@ -161,6 +161,28 @@ KNOWN WORDS: ${p.knownWords.join(" | ")}
 Already known facts: ${p.facts.join(" | ") || "(none)"}`;
 
 // ---------------------------------------------------------------------------
+// /save: a word or phrase I want to learn
+// ---------------------------------------------------------------------------
+
+export const SavedPhrase = Schema.Struct({ hr: Schema.String, en: Schema.String, note: Schema.String });
+export type SavedPhrase = typeof SavedPhrase.Type;
+
+export const phrasePrompt = (p: { readonly phrase: string; readonly context: string | null; readonly level: Level }) =>
+  `A Croatian learner (level ${p.level}) saw a word or phrase in a chat with a Croatian friend and wants to learn it.
+
+Saved as typed: "${p.phrase}"
+The message it appeared in: ${p.context ?? "(unknown)"}
+
+Return:
+- hr: its general form, spelled correctly with diacritics. For a single word, the dictionary form (nominative singular, masculine for adjectives, infinitive for verbs, and "se" with reflexive verbs). For a phrase, keep it a phrase but put it in its base form (nominative, infinitive). Keep any fixed preposition.
+- en: a short English meaning, as it is used in that message.
+- note: plain text (no markdown), 3 to 6 short lines, in English, for a learner who will use it in conversation:
+  - each important word with its gender and key forms (e.g. "vrijeme (n.), gen. vremena: weather / time");
+  - how the words agree or change (e.g. "ovakav / ovakva / ovakvo: this kind of, such; agrees with the noun");
+  - the form used in the message, if it differs from the general form, and why;
+  - one more example in simple Croatian with its English translation.`;
+
+// ---------------------------------------------------------------------------
 // Character timeline
 // ---------------------------------------------------------------------------
 

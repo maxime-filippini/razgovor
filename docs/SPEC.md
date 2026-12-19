@@ -24,7 +24,7 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
   - a **facts list** about me, extracted automatically (e.g. "svekrva = Marija, birthday in May");
   - the **character's own timeline**: a few life events generated each week so the character has news of their own.
 - **Proactive cadence:** 3 openers a day at random times between 08:00 and 21:00 in my timezone (config). It also follows up on things I said ("Kako je prošao sastanak?" / "How did the meeting go?").
-- **Commands:** `/pause <duration>` (e.g. `/pause 2d`), `/resume`, `/level [A1–C2]` and `/consent [off]`.
+- **Commands:** `/pause <duration>` (e.g. `/pause 2d`), `/resume`, `/level [A1–C2]`, `/consent [off]` and `/save <word or phrase>`.
 - **Corrections in chat:** mostly **recasts** (reply using the correct form, the way a native friend would). Add a short inline note only for errors that block understanding or keep repeating.
 - **Texting, not writing:** I type on my phone, so my messages are judged the way a Croatian texts a friend. Capital letters, punctuation and missing diacritics (č, ć, š, ž, đ) are never mistakes, in chat or in the analysis.
   - **Decision: diacritics are taught by example.** When I type a word without its diacritics, Petra uses that word, spelled correctly, in her reply, with no comment. She does this for every word she hasn't already shown me this way. The analysis lists such words; the ones Petra actually used are stored in a "shown" list (the latest 200), which her prompt receives, so she stops repeating them. Why: the first analysis on my phone flagged "dobro jutro" as two mistakes (no capital letter, no "!"), which is noise and buries real errors.
@@ -37,6 +37,8 @@ Status: agreed design, 2026-12-18. Nothing is built yet.
 - Each word or phrase has a state: `new → shaky → solid`.
 - **Seed deck:** about 300 words and phrases for family life, generated once by the model and committed as an editable JSON file in the repo. Topics: family members, food and cooking, holidays and celebrations, home, small talk, health. Prefer useful phrases ("Dobar tek!" / "Enjoy your meal!") over single words. Early chats steer toward these topics.
 - **Target words:** each reply gets 3–5 target words in context (misused, shaky, or due for review). The bot must either **use them naturally** (I see them in use) or **ask something whose answer needs them** (I'm pushed to use them). Each correct use promotes the word.
+- **Saving words myself:** `/save ovakvo vrijeme` adds a word or phrase I saw to the vocab. The model (with Petra's message it came from as context) gives its general form (dictionary form, or the phrase in its base form), its meaning, and a short note: gender and key forms of each word, how they agree, and one more example. The bot replies with that entry, and the Vocab page shows the note. Saving an existing word updates its meaning and note. Saved words then become target words like the others.
+  - Without `/save`, the vocab grows only from the analysis: the Croatian for English words I drop in, and up to 2 useful words per Petra reply.
 - **Quizzes:** due words also arrive as occasional one-line Telegram quizzes. This is light spaced repetition; there is no separate flashcard app.
 
 ### 3. Per-message analysis

@@ -29,6 +29,9 @@ describe("pause rules", () => {
     expect(parseCommand("/level", now)).toEqual({ kind: "level", level: undefined });
     expect(parseCommand("/level b1", now)).toEqual({ kind: "level", level: "B1" });
     expect(parseCommand("/level fluent", now)).toEqual({ kind: "invalid", command: "/level" });
+    expect(parseCommand("/save ovakvo vrijeme", now)).toEqual({ kind: "save", phrase: "ovakvo vrijeme" });
+    expect(parseCommand("/save „ovakvo vrijeme”!", now)).toEqual({ kind: "save", phrase: "ovakvo vrijeme" });
+    expect(parseCommand("/save", now)).toEqual({ kind: "invalid", command: "/save" });
     expect(parseCommand("/foo", now)).toEqual({ kind: "unknown", command: "/foo" });
     expect(parseCommand("Bok, kako si?", now)).toBeUndefined();
   });

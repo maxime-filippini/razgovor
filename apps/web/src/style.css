@@ -27,6 +27,7 @@ ul.mistakes li, ul.lessons li, ul.sentences li { padding: 10px 0; border-bottom:
 table.vocab { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .vocab th { text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line); padding: 6px 4px; }
 .vocab td { border-bottom: 1px solid var(--line); padding: 6px 4px; } .vocab td.hr { font-weight: 600; }
+.vocab .note { color: var(--muted); white-space: pre-line; font-size: .85rem; margin-top: 4px; }
 input[type="text"], input[type="search"] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); }
 .lesson .explanation { line-height: 1.55; }
 ol.exercises li { margin: 14px 0; } ol.exercises label { display: flex; flex-direction: column; gap: 6px; }

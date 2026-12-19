@@ -31,8 +31,10 @@ export const Word = Schema.Struct({
   hr: Schema.String,
   en: Schema.String,
   topic: Schema.NullOr(Schema.String),
-  /** seed | english | introduced | mistake | lesson */
+  /** seed | english | introduced | mistake | lesson | saved */
   source: Schema.String,
+  /** Explanation for words saved with /save. */
+  note: Schema.NullOr(Schema.String),
   state: WordState,
   intervalDays: Schema.Number,
   dueAt: Schema.NullOr(Schema.Number),
@@ -277,6 +279,15 @@ export const make = Effect.gen(function* () {
     wordById: (id: number) => run(wordById(id)),
     addWord: (w: { readonly hr: string; readonly en: string; readonly topic: string | null; readonly source: string; readonly createdAt: number }) =>
       exec(sql`INSERT OR IGNORE INTO words ${sql.insert({ ...w, hr: w.hr.trim(), en: w.en.trim() })}`),
+    /** Insert a saved word, or give an existing one this meaning and note. Returns its id. */
+    saveWord: (w: { readonly hr: string; readonly en: string; readonly note: string; readonly createdAt: number }) =>
+      Effect.gen(function* () {
+        const hr = w.hr.trim();
+        yield* sql`INSERT INTO words ${sql.insert({ hr, en: w.en.trim(), note: w.note.trim(), topic: null, source: "saved", createdAt: w.createdAt })}
+          ON CONFLICT(hr) DO UPDATE SET en = excluded.en, note = excluded.note`;
+        const rows = yield* sql<{ id: number }>`SELECT id FROM words WHERE hr = ${hr}`;
+        return rows[0]!.id;
+      }).pipe(Effect.orDie),
     saveProgress: (id: number, p: WordProgress) =>
       exec(
         sql`UPDATE words SET ${sql.update({
@@ -317,8 +328,7 @@ export const make = Effect.gen(function* () {
         yield* sql`UPDATE patterns SET mistakes = max(mistakes - 1, 0) WHERE category = ${row.category}`;
         yield* sql`DELETE FROM mistakes WHERE id = ${id}`;
         return true;
-        // No sql.withTransaction: Durable Object SQLite rejects BEGIN; the DO commits a request's writes together.
-      }).pipe(Effect.orDie),
+      }).pipe(sql.withTransaction, Effect.orDie),
     bumpPattern: (category: string, at: number) =>
       exec(sql`INSERT INTO patterns (category, state, mistakes, updated_at) VALUES (${category}, 'shaky', 1, ${at})
         ON CONFLICT(category) DO UPDATE SET mistakes = mistakes + 1, state = 'shaky', updated_at = excluded.updated_at`),

@@ -5,11 +5,16 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Db, transforms } from "../src/Db.ts";
 
-const migration = readFileSync(new URL("../migrations/0001_init.sql", import.meta.url), "utf8");
+const dir = new URL("../migrations/", import.meta.url);
+const migration = readdirSync(dir)
+  .filter((f) => f.endsWith(".sql"))
+  .sort()
+  .map((f) => readFileSync(new URL(f, dir), "utf8"))
+  .join(";\n");
 
 const TestDb = Layer.effect(
   Db,
@@ -56,6 +61,24 @@ describe("Db", () => {
         expect((yield* db.mistakes(0)).map((m) => m.id)).toEqual([newest!.id]);
         const counts = Object.fromEntries((yield* db.patterns).map((p) => [p.category, p.mistakes]));
         expect(counts).toEqual({ spelling: 0, case: 1 });
+      }),
+    ));
+
+  it("saves a phrase with its note, and updates it when saved again", () =>
+    run(
+      Effect.gen(function* () {
+        const db = yield* Db;
+        yield* db.addWord({ hr: "vrijeme", en: "time", topic: null, source: "seed", createdAt: 1 });
+        const a = yield* db.saveWord({ hr: "ovakvo vrijeme", en: "such weather", note: "n.", createdAt: 2 });
+        const b = yield* db.saveWord({ hr: " ovakvo vrijeme ", en: "this kind of weather", note: "neuter", createdAt: 3 });
+        expect(b).toBe(a);
+        expect(Option.getOrThrow(yield* db.wordById(a))).toMatchObject({
+          en: "this kind of weather",
+          note: "neuter",
+          source: "saved",
+          state: "new",
+        });
+        expect(Option.getOrThrow(yield* db.wordByHr("vrijeme")).note).toBeNull();
       }),
     ));
 

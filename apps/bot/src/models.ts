@@ -26,6 +26,8 @@ export const MODELS = {
   analysis: { model: SOL, effort: "medium" },
   /** Grading lesson answers: the same judgement as the analysis. */
   grades: { model: SOL, effort: "medium" },
+  /** /save: the general form and grammar note must be right, and I'm waiting. */
+  phrase: { model: SOL, effort: "low" },
   /** The grammar explanation must be right; a few per week. */
   lesson: { model: SOL, effort: "high" },
 } as const satisfies Record<string, ModelChoice>;

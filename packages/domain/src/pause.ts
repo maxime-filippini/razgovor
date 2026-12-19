@@ -1,7 +1,8 @@
 import { parseLevel, type Level } from "./level.ts";
 
 /**
- * Telegram commands: `/pause <duration>`, `/resume`, `/consent [off]`, `/level [A1-C2]`.
+ * Telegram commands: `/pause <duration>`, `/resume`, `/consent [off]`, `/level [A1-C2]`,
+ * `/save <word or phrase>`.
  *
  * A pause stops everything the bot starts on its own (openers, follow-ups,
  * quizzes, the Saturday lesson message). Openers that fall in the pause are
@@ -32,6 +33,8 @@ export type Command =
   | { readonly kind: "consent"; readonly on: boolean }
   /** No level: show the current one. */
   | { readonly kind: "level"; readonly level: Level | undefined }
+  /** Save a word or phrase to the vocab, explained. */
+  | { readonly kind: "save"; readonly phrase: string }
   | { readonly kind: "invalid"; readonly command: string }
   | { readonly kind: "unknown"; readonly command: string };
 
@@ -56,6 +59,10 @@ export const parseCommand = (text: string, now: number): Command | undefined => 
       if (arg === "") return { kind: "level", level: undefined };
       const level = parseLevel(arg);
       return level ? { kind: "level", level } : { kind: "invalid", command };
+    }
+    case "/save": {
+      const phrase = arg.trim().replace(/^["'„“”«»]+|["'„“”«».,!?]+$/g, "").trim();
+      return phrase.length > 0 && phrase.length <= 100 ? { kind: "save", phrase } : { kind: "invalid", command };
     }
     default:
       return { kind: "unknown", command };

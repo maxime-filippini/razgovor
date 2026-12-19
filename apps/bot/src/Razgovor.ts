@@ -14,7 +14,7 @@ import * as PlanModel from "@razgovor/chatgpt/PlanModel";
 import { Db, type LessonRow, type Message, type Word } from "@razgovor/db/Db";
 import { DEFAULT_LEVEL, parseLevel, type Level } from "@razgovor/domain/level";
 import { isPaused, mayInitiate, parseCommand, type Command } from "@razgovor/domain/pause";
-import { gradeQuiz } from "@razgovor/domain/quiz";
+import { fold, gradeQuiz } from "@razgovor/domain/quiz";
 import { onInitiatedSent, onUserMessage, type InitiatedStatus } from "@razgovor/domain/replyLog";
 import { selectTargets, type Target } from "@razgovor/domain/targets";
 import { addDays, clampToWindow, localParts, planOpeners, zonedTime } from "@razgovor/domain/time";
@@ -400,7 +400,34 @@ export const make = <R, RT = never>(options: {
         yield* summarize;
       });
 
-    const USAGE = "/pause <trajanje>, /resume, /level [A1-C2], /consent [off]";
+    const USAGE = "/save <riječ ili izraz>, /pause <trajanje>, /resume, /level [A1-C2], /consent [off]";
+
+    /** The message the phrase came from: the latest of Petra's recent messages that contains it, else her last one. */
+    const phraseContext = (phrase: string) =>
+      Effect.gen(function* () {
+        const bot = (yield* db.recentMessages(HISTORY)).filter((m) => m.role === "bot").reverse();
+        const key = fold(phrase);
+        return (bot.find((m) => fold(m.text).includes(key)) ?? bot[0])?.text ?? null;
+      });
+
+    const savePhrase = (phrase: string) =>
+      Effect.gen(function* () {
+        yield* tg.typing;
+        const saved = yield* generateObject(
+          "phrase",
+          P.SavedPhrase,
+          P.phrasePrompt({ phrase, context: yield* phraseContext(phrase), level: yield* level }),
+        );
+        if (Option.isNone(saved)) {
+          yield* tg.send("Ne mogu sad do modela, pokušaj kasnije. (Couldn't reach the model, nothing saved.)");
+          return;
+        }
+        const { hr, en, note } = saved.value;
+        yield* db.saveWord({ hr, en, note, createdAt: Date.now() });
+        yield* tg.send(`📌 ${hr} — ${en}
+
+${note}`);
+      });
 
     const handleCommand = (command: Command, rawText: string) =>
       Effect.gen(function* () {
@@ -425,8 +452,16 @@ export const make = <R, RT = never>(options: {
             if (command.level) yield* setLevel(command.level);
             yield* tg.send(`Razina: ${command.level ?? (yield* level)}. Promjena: /level A1 … C2`);
             return;
+          case "save":
+            return yield* savePhrase(command.phrase);
           case "invalid":
-            yield* tg.send(command.command === "/level" ? "Npr. /level B1 (A1, A2, B1, B2, C1, C2)" : "Npr. /pause 2d, /pause 3h, /pause 30m");
+            yield* tg.send(
+              command.command === "/level"
+                ? "Npr. /level B1 (A1, A2, B1, B2, C1, C2)"
+                : command.command === "/save"
+                  ? "Npr. /save ovakvo vrijeme"
+                  : "Npr. /pause 2d, /pause 3h, /pause 30m",
+            );
             return;
           case "unknown":
             if (command.command === "/start") {
@@ -787,6 +822,7 @@ export const make = <R, RT = never>(options: {
               en: w.en,
               topic: w.topic,
               source: w.source,
+              note: w.note,
               state: w.state,
               dueAt: w.dueAt,
               usedCount: w.usedCount,

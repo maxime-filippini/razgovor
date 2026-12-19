@@ -68,6 +68,8 @@ export const VocabWord = Schema.Struct({
   en: Schema.String,
   topic: Schema.NullOr(Schema.String),
   source: Schema.String,
+  /** Explanation for words saved with /save. */
+  note: Schema.NullOr(Schema.String),
   state: WordState,
   dueAt: Schema.NullOr(Schema.Number),
   usedCount: Schema.Number,
