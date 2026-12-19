@@ -11,6 +11,7 @@ import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Alchemy from "alchemy";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 import Bot from "./src/Bot.ts";
 
 export default Alchemy.Stack(
@@ -21,6 +22,8 @@ export default Alchemy.Stack(
   },
   Effect.gen(function* () {
     const accessEmail = yield* Config.String("ACCESS_EMAIL");
+    // Optional custom domain for the web app; workers.dev stays on (behind Access too).
+    const appDomain = yield* Config.option(Config.String("APP_DOMAIN"));
     const bot = yield* Bot;
     // Declared here (not inline on App) so the Worker can verify Access JWTs against its `aud`.
     const access = yield* Cloudflare.Access.Application("AppAccess", {
@@ -38,6 +41,7 @@ export default Alchemy.Stack(
         ACCESS_TEAM_DOMAIN: Config.String("ACCESS_TEAM_DOMAIN"),
       },
       assets: { runWorkerFirst: true },
+      ...Option.match(appDomain, { onNone: () => ({}), onSome: (name) => ({ domain: name }) }),
       access,
       dev: { access: { identity: { email: accessEmail } } },
     });

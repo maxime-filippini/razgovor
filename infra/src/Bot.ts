@@ -7,16 +7,21 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Http from "@razgovor/bot/http";
 import * as Cause from "effect/Cause";
+import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as HttpServerError from "effect/http/HttpServerError";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRespondable from "effect/http/HttpServerRespondable";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
+import * as Option from "effect/Option";
 import { Razgovor } from "./Razgovor.ts";
 
 export default class Bot extends Cloudflare.Worker<Bot>()(
   "Bot",
-  { main: import.meta.url },
+  // BOT_DOMAIN (optional, from .env) attaches a custom domain; workers.dev stays on.
+  Config.option(Config.String("BOT_DOMAIN")).pipe(
+    Effect.map((domain) => ({ main: import.meta.url, ...Option.match(domain, { onNone: () => ({}), onSome: (name) => ({ domain: name }) }) })),
+  ),
   Effect.gen(function* () {
     const razgovor = yield* Razgovor;
     const config = yield* Http.config.pipe(Effect.orDie);
